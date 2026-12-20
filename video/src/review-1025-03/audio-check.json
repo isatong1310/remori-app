@@ -1,0 +1,80 @@
+{
+  "source": "同梱の無音動画に加えた検証用440Hz。実際の旅の録音ではない。",
+  "levels": {
+    "opening": 0,
+    "peak": 0.12477808327564617,
+    "quote": 0,
+    "ending": 0
+  },
+  "files": [
+    {
+      "key": "quiet",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 540,
+          "height": 960,
+          "nb_frames": "1087",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "nb_frames": "1701"
+        }
+      ],
+      "format": {
+        "duration": "36.245000"
+      }
+    },
+    {
+      "key": "sound",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 540,
+          "height": 960,
+          "nb_frames": "1077",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "nb_frames": "1685"
+        }
+      ],
+      "format": {
+        "duration": "35.904000"
+      }
+    },
+    {
+      "key": "camp",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 540,
+          "height": 960,
+          "nb_frames": "1091",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "nb_frames": "1707"
+        }
+      ],
+      "format": {
+        "duration": "36.373000"
+      }
+    }
+  ]
+}

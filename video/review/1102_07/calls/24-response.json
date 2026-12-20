@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdsjjNAEEiHjLyuEi9s1",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "text",
+      "text": "普段も、小さな違いをつい探しちゃうんだね。朝の1枚目にも、赤い円と青緑の帯が写ってる。この日の動画の最後に残すなら、何を覚えておきたい？[[photo:1]][[keep]][[question:keep_private]]"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4745,
+    "cache_read_input_tokens": 9325,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 4745,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 586,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 586,
+        "cache_read_input_tokens": 9325,
+        "cache_creation_input_tokens": 4745,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4745,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 489
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

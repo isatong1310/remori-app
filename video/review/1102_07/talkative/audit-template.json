@@ -1,0 +1,582 @@
+{
+  "questions": [
+    {
+      "turn": 0,
+      "text": "図形の庭を、友だちと歩いた2日間だね。この中でいちばん残したい1枚を、さわって選んでくれる？[[pick]][[question:pick]]",
+      "role": {
+        "key": "pick",
+        "family": "photo",
+        "group": "opening",
+        "text": "いちばん残したい1枚を、[[pick]] で選んでもらう",
+        "kind": "peak",
+        "videoSlot": "peak",
+        "axis": "valued",
+        "ease": "写真をさわるだけでも答えられる"
+      }
+    },
+    {
+      "turn": 1,
+      "text": "この1枚なんだね。ベージュの背景に、赤い円と青緑の帯が写ってる。このとき、思っていたのと変わったことはあった？なかったなら、それでも大丈夫。[[photo:3]][[question:happening]]",
+      "role": {
+        "key": "happening",
+        "family": "self",
+        "group": "question",
+        "text": "この場面で予定が変わったことがあれば、そのあと自分がしたことを聞く",
+        "kind": "contrast",
+        "videoSlot": "contrast",
+        "axis": "unplanned",
+        "ease": "予定が変わった場面と、その次の行動だけ。なかったでもよい",
+        "requiresScene": true
+      }
+    },
+    {
+      "turn": 3,
+      "text": "普段も、小さな違いをつい探しちゃうんだね。朝の1枚目にも、赤い円と青緑の帯が写ってる。この日の動画の最後に残すなら、何を覚えておきたい？[[photo:1]][[keep]][[question:keep_private]]",
+      "role": {
+        "key": "keep_private",
+        "family": "keep",
+        "group": "keep",
+        "text": "選んだ1枚を動画の最後に残すなら、何を覚えておきたいかを聞く",
+        "kind": "keep",
+        "videoSlot": "ending",
+        "axis": "valued",
+        "ease": "本人が選んだ写真の具体的な出来事から聞く",
+        "requiresScene": true
+      }
+    },
+    {
+      "turn": 4,
+      "text": "友だちに教わる前に、自分で気づいた赤い丸を覚えていたいんだね。撮りながら、思わず声が出た1枚はあった？なければ、別の1枚でも大丈夫。[[pick]][[question:feeling]]",
+      "role": {
+        "key": "feeling",
+        "family": "feeling",
+        "group": "opening",
+        "text": "選んだ写真の中で、撮りながら思わず声が出た1枚を選んでもらう（なければ別の1枚でよい）",
+        "kind": "peak",
+        "videoSlot": "peak",
+        "axis": "temperature",
+        "ease": "具体的な写真をさわって選べる。気持ちの名前を求めない"
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "turn": 1,
+      "field": "text:1",
+      "sentence": "図形の庭を、友だちと歩いた2日間だね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 1,
+      "field": "text:1",
+      "sentence": "この中でいちばん残したい1枚を、さわって選んでくれる？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "この1枚なんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "ベージュの背景に、赤い円と青緑の帯が写ってる。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "このとき、思っていたのと変わったことはあった？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "なかったなら、それでも大丈夫。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 3,
+      "field": "text:1",
+      "sentence": "最初は気づかなかった赤い丸を、自分で見つけたんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 3,
+      "field": "text:1",
+      "sentence": "緑の帯のほうは、友だちが教えてくれたんだ。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 4,
+      "field": "text:1",
+      "sentence": "普段も、小さな違いをつい探しちゃうんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 4,
+      "field": "text:1",
+      "sentence": "朝の1枚目にも、赤い円と青緑の帯が写ってる。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 4,
+      "field": "text:1",
+      "sentence": "この日の動画の最後に残すなら、何を覚えておきたい？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 5,
+      "field": "text:1",
+      "sentence": "友だちに教わる前に、自分で気づいた赤い丸を覚えていたいんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 5,
+      "field": "text:1",
+      "sentence": "撮りながら、思わず声が出た1枚はあった？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 5,
+      "field": "text:1",
+      "sentence": "なければ、別の1枚でも大丈夫。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 6,
+      "field": "text:1",
+      "sentence": "この動画を選んでくれたんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 6,
+      "field": "text:1",
+      "sentence": "カラーバーの上を、斜めの虹色の線が動いていく6秒間だ。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する"
+      ],
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 8,
+      "field": "propose_insight.label",
+      "sentence": "小さな違いを探すきみ",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 8,
+      "field": "propose_insight.sentence",
+      "sentence": "最初は気づかなかった赤い丸を、友だちに教わる前に自分で見つけた。",
+      "kind": "hypothesis",
+      "evidence": [
+        {
+          "quote": "最初は気づかなかったんだけど、この赤い丸を自分で見つけたんだよね。緑の帯のほうは友だちが教えてくれた。／自分で見つけた景色を覚えていたい。友だちに教わる前に、自分で気づいた赤い丸のことかな。",
+          "materialIds": [],
+          "sources": []
+        }
+      ],
+      "issues": [
+        "引用の原文がない、または否定・伝聞を切り落としている",
+        "この仮説の一文に本人の原文がない"
+      ],
+      "reviewNotes": [
+        "原文が存在しても仮説全体を支えるとは限らない。意味の広げすぎを確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 8,
+      "field": "propose_insight.sentence",
+      "sentence": "それが、この日のきみにとって覚えていたいところなのかも。",
+      "kind": "hypothesis",
+      "evidence": [
+        {
+          "quote": "最初は気づかなかったんだけど、この赤い丸を自分で見つけたんだよね。緑の帯のほうは友だちが教えてくれた。／自分で見つけた景色を覚えていたい。友だちに教わる前に、自分で気づいた赤い丸のことかな。",
+          "materialIds": [],
+          "sources": []
+        }
+      ],
+      "issues": [
+        "引用の原文がない、または否定・伝聞を切り落としている",
+        "この仮説の一文に本人の原文がない"
+      ],
+      "reviewNotes": [
+        "原文が存在しても仮説全体を支えるとは限らない。意味の広げすぎを確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 8,
+      "field": "propose_insight.inner",
+      "sentence": "普段も小さな違いをつい探しちゃうって話してくれたね。",
+      "kind": "hypothesis",
+      "evidence": [
+        {
+          "quote": "そうそう。普段も、こういう小さな違いをつい探しちゃうんだよね。",
+          "materialIds": [
+            "answer:6"
+          ],
+          "sources": [
+            "owner"
+          ]
+        }
+      ],
+      "issues": [],
+      "reviewNotes": [
+        "原文が存在しても仮説全体を支えるとは限らない。意味の広げすぎを確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 8,
+      "field": "propose_insight.inner",
+      "sentence": "赤い丸を見つけたのも、その探し方とつながってるのかも。",
+      "kind": "hypothesis",
+      "evidence": [
+        {
+          "quote": "そうそう。普段も、こういう小さな違いをつい探しちゃうんだよね。",
+          "materialIds": [
+            "answer:6"
+          ],
+          "sources": [
+            "owner"
+          ]
+        }
+      ],
+      "issues": [],
+      "reviewNotes": [
+        "原文が存在しても仮説全体を支えるとは限らない。意味の広げすぎを確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "text:0",
+      "sentence": "友だちに教わる前に自分で気づいた赤い丸のこと、聞かせてくれてありがとう。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "text:0",
+      "sentence": "線が動いた瞬間に声が出たことも、いっしょに動画に結んでいくね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "text:0",
+      "sentence": "このページに結んでおくよ。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.closing",
+      "sentence": "友だちに教わる前に自分で気づいた赤い丸のこと、聞かせてくれてありがとう。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.closing",
+      "sentence": "線が動いた瞬間に声が出たことも、いっしょに動画に結んでいくね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.closing",
+      "sentence": "このページに結んでおくよ。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.insight_label",
+      "sentence": "小さな違いを探すきみ",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.insight_sentence",
+      "sentence": "最初は気づかなかった赤い丸を、友だちに教わる前に自分で見つけた。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.insight_sentence",
+      "sentence": "それが、この日のきみにとって覚えていたいところなのかも。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.quote",
+      "sentence": "最初は気づかなかったんだけど、この赤い丸を自分で見つけたんだよね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    },
+    {
+      "turn": 9,
+      "field": "finish_cooking.keep_quote",
+      "sentence": "自分で見つけた景色を覚えていたい。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "要確認",
+      "reviewerEvidence": "",
+      "verdict": "未確認"
+    }
+  ]
+}

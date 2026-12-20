@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdwAfH8rw72ZyonVDcyb",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS9QcKEAgTGAI4AUIIdGhpbmtpbmcSDAqfcGNIQqlOe1HEWxoMfiHZKb+UKchoLE8KIjDpqCars943+gJxckJYkQRC3pMht5Y2BWlDYW/wBDRyZNAPWLRXQXJ/fDn8WF0+YXkqkgeRVpj96Oe9KxYQyOjQ4C2UNi+YcXkrMdj6Jerh+KzxsnToSTnV9t0Sntd7LAe5g7xCY6dxk1N+z8iizS6SRrMYME5DE/Mfs9rxDLC5N/jRyem7yfIagjcIRy13vviYU1SC34HA1XfYLMjC9NwXvVJHgQ5iOBdSKprON5CPxPXMEHd5OrRXgIagtdGECF73+bcuE5eyKV2WkmanvqUI53A6zXCtXBNM/ntKyrEjo0CKoFs42MswC+3QO2oDaobqKRMQnxUVuI95YzffjGRTlMP2WdePg9DQLFAfnxuZtx4jQGAAgkn6N5YS+RRK3ZZnP0J2IcIMpAarvk7DEPv22VM9yewkqKZ6KnoIgObnE57QcFDSsHhBiOxX4WK7LU4GcH8VHFmA+KWWjk5W3OOYScrH6u9ZcPlwN3DWX5HORx1pdnOx6Cy0WbhI5Xp15pHxqTGOJp/D3oDeq6D953Oe+XGlc/Aw3d6qWczVpGcis1w7UJCRXY2mo9e3MI09NJ4CgmvfahzU2QOb07NreD/bCrEKmoHB+/88fhMMVBUeb9FGnZv8DKys0c0OzIY3HabDaDRBctQibOnA3k9vT7oP8jQvzAEMZbbAsItYvK4LLijg0CgFiVj8GwSeQP5XnFcwu6kQmTBdS7XCkOzw6vJs9zF01U7fdYYhdBMvtowam3kr1AcYJD7zW9nNK3J2Zy/2WZ5gFS0nD4SudLq39Nyc+dFOv+mh115K/PJzr5tYBPlSQS+ZTMTePTUNXQTbxwnh7gkeLTaU4SteO72tCB3yLgl8sLq/HHxRlm1r+FZothbTt3ZUjdTAhsUSeDZ/jIe3bwPZ1aLlYWjNS6EqDHFm82/I2yA0hFrCtsNWQ8HTk5dG7XfMIOLGSXLeXhi7eYex3E75//qn6P3EnFKhJTJNrvXNfOWGmEtQVB1Hd2t+po/ec61biZ/o6xRgwLcuDow2fs26mraUPsDBM5M341kT8JfUBqTx8ZtaW509E8ug2VO7TaL4eQwxISrVMMWOyeOTLfRvR47pK0C8t4LDtF5yd90nmpLinCbGuRP0m3NoqoINkKn8qnJEpSPTOGv1ekXPChEP6nSEdfH7bhG5OM18b+/NMfkLbo2CWNIcemT3WM1p2MrgWD1HiMMAPlQkFtZ1eDLDSShSD+f5tTyl91u6no8BUjAV8jM30pLNhlqSNUtH4pJQpDdb5cuRghht66bWdtVgLhgB"
+    },
+    {
+      "type": "text",
+      "text": "図形の庭をひとりで歩いた日だね。この一枚は、ベージュの上に赤い円と青緑の帯が写ってる。これを撮った前かあとに、写真に残らなかったことはあった？なかったでも大丈夫だよ。[[photo:1]][[question:unseen]]"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 13531,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 3726,
+      "ephemeral_1h_input_tokens": 9805
+    },
+    "output_tokens": 263,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 13531,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3726,
+          "ephemeral_1h_input_tokens": 9805
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 159
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

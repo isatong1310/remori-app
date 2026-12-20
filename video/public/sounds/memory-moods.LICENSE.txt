@@ -1,0 +1,14 @@
+memory-bright.wav / memory-calm.wav（REMORI 自作 BGM）
+
+音高・和音・旋律・音色を video/make-mood-music.mjs に記述し、正弦波から直接合成した音源。
+外部の録音・サンプル・楽譜・既存曲・音楽生成サービスは使っていない。
+生成物に第三者の音源ライセンスは付随しない。
+
+この音源と生成コードについて、寄稿者が有する権利を CC0 1.0 Universal の条件で提供する。
+商用利用、編集、動画への同期、再配布を許可し、クレジットを要しない。
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+再生成: node video/make-mood-music.mjs
+仕様: 90秒・22050Hz・16bit PCM・モノラル。既存の音源は変更しない。
+memory-bright.wav: 木琴と弦の短い音を組み合わせた120 BPMの曲。
+memory-calm.wav: 同じ拍を半分の速さで感じる、ピアノと持続音の曲。

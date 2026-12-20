@@ -1,0 +1,66 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdwDc12KWskWTY5MTPJe",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01LJpppK6mYsGeJvjP1KhZus",
+      "name": "propose_insight",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "label": "赤い丸が好きなきみ",
+        "sentence": "この日の写真で覚えておきたいのは、理由は分からなくても、赤い丸なのかも。",
+        "inner": "写真3で話してくれた「赤い丸が好き」と、写真1で覚えておきたいと言った「赤い丸」がつながってるのかも。",
+        "evidence": {
+          "sentence": "赤い丸。理由は分からない。",
+          "inner": "特にない。赤い丸が好き。"
+        }
+      }
+    }
+  ],
+  "container": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4881,
+    "cache_read_input_tokens": 9805,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 4881,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 525,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 9805,
+        "cache_creation_input_tokens": 4881,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4881,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 272
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

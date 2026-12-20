@@ -1,0 +1,149 @@
+{
+  "source": "第3回・架空の学生・夕方の湖。試験DBの発言順に不備があるため品質評価は参考。API結果を編集せず表示。",
+  "home": {
+    "talk": {
+      "state": "waiting",
+      "availableAt": "2026-10-31T14:39:43.475Z"
+    },
+    "questions": [
+      {
+        "question": "次の旅で、「電車の時間は気にしておく」と「角はその場で曲がる」、どっちを大事にしたい？",
+        "state": "waiting",
+        "answeredMemoryId": null,
+        "answeredAt": null
+      },
+      {
+        "question": "旅先で、友だちを待つ時間と待たれて撮る時間、どちらを大事にしたい？",
+        "state": "waiting",
+        "answeredMemoryId": null,
+        "answeredAt": null
+      },
+      {
+        "question": "旅先で、景色を追う時間と人と過ごす場所、どちらを大事にしたい？",
+        "state": "answered",
+        "answeredMemoryId": "934cf33f-b85c-40dc-985b-6ae8aa367c97",
+        "answeredAt": "2026-10-30T14:38:59.689Z"
+      },
+      {
+        "question": "旅先で、景色に夢中になる時間と、戻って分け合う時間、どちらを大事にしたい？",
+        "state": "waiting",
+        "answeredMemoryId": null,
+        "answeredAt": null
+      }
+    ],
+    "changes": [
+      "「電車の時間は気にしておく」と「角はその場で曲がる」のあいだで、くり返し考えているのかも"
+    ],
+    "changeItems": [
+      {
+        "key": "repeat:plan:9960ad58-9990-46e6-b8b7-01c0ff6fb62d",
+        "text": "「電車の時間は気にしておく」と「角はその場で曲がる」のあいだで、くり返し考えているのかも",
+        "reaction": null
+      }
+    ],
+    "insight": {
+      "id": "77757826-9fea-86c2-ada0-53b54cd0d973",
+      "aboutId": "934cf33f-b85c-40dc-985b-6ae8aa367c97",
+      "createdAt": "2026-10-30T14:38:59.690Z",
+      "metaphor": "",
+      "meaning": "港の朝では撮影の間を友だちが待ってくれて、夕方の湖では自分が友達の撮影を待った。待つ側も待たれる側も、時間がのびた場面に友だちが居合わせた旅なのかも",
+      "change": "前の港の朝では友だちに待ってもらったけど、夕方の湖では自分が待つ側だったのかも",
+      "trips": [
+        "夕方の湖",
+        "港の朝"
+      ],
+      "question": "旅先で、友だちを待つ時間と待たれて撮る時間、どちらを大事にしたい？",
+      "carried": "keep",
+      "reaction": "partly",
+      "format": "finding",
+      "sides": [
+        "友だちを待つ時間",
+        "待たれて撮る時間"
+      ],
+      "initialLeaning": "both",
+      "evidence": [
+        {
+          "eventId": "934cf33f-b85c-40dc-985b-6ae8aa367c97",
+          "title": "夕方の湖",
+          "scene": "桟橋で友達の後ろ姿を眺めながら過ごした時間"
+        },
+        {
+          "eventId": "86cbfd21-76db-472e-b56c-c0d8af6f92e8",
+          "title": "港の朝",
+          "scene": "朝焼けを撮る間、石段のあたりで待つ友だち"
+        }
+      ],
+      "ownWords": "",
+      "reason": "scene"
+    },
+    "insightFailed": false,
+    "insights": [
+      {
+        "id": "bb5dd6bf-d819-880f-a1c7-6c086ef9088b",
+        "createdAt": "2026-10-30T14:37:18.314Z",
+        "metaphor": "港の朝では朝焼けを追う時間のあと石段の2人のもとへ戻り、雨の高原では展望台が行けなくなっても喫茶店で友だちと笑った。景色と人のいる場所が、どちらも旅のそばにあるのかも",
+        "trips": [
+          "港の朝",
+          "雨の高原"
+        ],
+        "reaction": "partly"
+      },
+      {
+        "id": "b6ca035e-85b3-87ed-a71c-86553c6e5465",
+        "createdAt": "2026-10-30T14:35:41.205Z",
+        "metaphor": "港の朝では、朝焼けを追って離れて写真を撮る時間と、石段の2人のもとへ戻ってパンを分けた時間が、どちらもあったのかも",
+        "trips": [
+          "港の朝"
+        ],
+        "reaction": "partly"
+      }
+    ],
+    "connections": [],
+    "comparisons": [
+      {
+        "key": "answer:5d5c51db-f716-43bc-90c1-b3a6500a352a",
+        "question": "旅先で、景色を追う時間と人と過ごす場所、どちらを大事にしたい？",
+        "before": {
+          "title": "持っていくとき",
+          "answer": "どっちも"
+        },
+        "after": {
+          "title": "夕方の湖",
+          "answer": "人と過ごす場所"
+        },
+        "state": "changed",
+        "reaction": null
+      }
+    ],
+    "baseline": null,
+    "thread": [
+      {
+        "id": "86cbfd21-76db-472e-b56c-c0d8af6f92e8",
+        "title": "港の朝",
+        "date": "2026-07-10",
+        "heavy": false,
+        "label": "急かさない石段組",
+        "valued": "人",
+        "change": null
+      },
+      {
+        "id": "dd21b8cd-3cc6-465a-81fd-e9860c450403",
+        "title": "雨の高原",
+        "date": "2026-08-10",
+        "heavy": false,
+        "label": null,
+        "valued": "人",
+        "change": null
+      },
+      {
+        "id": "934cf33f-b85c-40dc-985b-6ae8aa367c97",
+        "title": "夕方の湖",
+        "date": "2026-09-10",
+        "heavy": false,
+        "label": null,
+        "valued": "人",
+        "change": null
+      }
+    ]
+  }
+}

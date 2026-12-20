@@ -1,0 +1,11 @@
+# 3Dの作業（hardware/design/scripts と scripts/check_3d_surface.py）で使うPythonの部品
+# 入れ方：python3 -m venv hardware/.venv && hardware/.venv/bin/pip install -r scripts/requirements-3d.txt
+numpy
+scipy
+trimesh
+manifold3d
+scikit-image
+rtree
+shapely
+pillow
+pymeshlab

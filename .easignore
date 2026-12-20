@@ -1,0 +1,29 @@
+# EAS Build（Expoでアプリを組み立てる）に送るファイル。これがあると .gitignore の代わりに使われる。
+# アプリ（mobile/）はほかのフォルダを読まないので、mobile/ だけを送る（3Dのデータや動画の素材まで送ると1GBになる）。
+
+/*
+!/mobile
+
+# mobile/ の中でも送らないもの（mobile/.gitignore と同じ＋確認用の画像）
+/mobile/node_modules/
+/mobile/.expo/
+/mobile/dist/
+/mobile/web-build/
+/mobile/expo-env.d.ts
+# 確認用の画像・動画・音は送らない。開発用の確認画面が読む試しの結果（*.json・1030_07・1030_10）は送る。ないとJavaScriptの組み立てが止まる
+/mobile/review/**/*.png
+/mobile/review/**/*.gif
+/mobile/review/**/*.mp4
+/mobile/review/**/*.wav
+/mobile/ios/
+/mobile/android/
+.env*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+*.tsbuildinfo
+.DS_Store

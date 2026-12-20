@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdshzSDWy3fXbo9SbW7S",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSvwcKEAgTGAI4AUIIdGhpbmtpbmcSDHesQh+URq0UclLkbBoMwtiyDlxTsbP9uOYwIjCtgs1kywHvNa0Xs1UB83zMGRogslN3p0Kv5QKtMGwW0OKclxvfAXDQdiK5kqtNz6Eq3AYhQRdmL4uiWacDBDO7ULxeqvR7hijQjRmopZU1SrBdjgdnJcxuE0o0nWdzzNbEGid9/QQUx9t89hzIw6WjsPqtZPDTNeRvDVSijLtqne1KeAziKebSM5t9MJAYxKdM4v+TN2R7pYfcoYQwk7j2LvuUZAmalDTopDM176a+00eymWuqlGqM3q/S54zlrz0Tf6kquUnZwo0gWuJShEcJc3qh+ChDS27Sx7RlpccioLJp03YmPS4KvIWFbWDC9rYZeyN5ITd2Toh2IPiRV/zDcJhlKhE3hcjsykkadwtQ4E2shy8Y79nKo4aeTieiPDXXbvhxLb7wAeT9OzCPAnxX6VCibAIsWI59p9wh9yAreuOiLIiZ9YYAw7oQIYRsRk0DTZ/48UnnstqjbftDxSlRUb/FAoTAlqeRlimuLZSODx+QWhg8tge9ctzr3lPrkhZOiBgMqxhORMyUdG9p/Hibq/37ojkmAiT955PApv1s+UeJezOdyeqiOtErWgf+AktpGRv+PP804JEGP/l57IRGMc07RN49dMTUAdzQPI840dvhJT3GR0LlO+QMeTWhg3nKUEZgCED0dKMlzfQcXqH7aXAULSdxiDYLmtsq6Vmv1hJuuclGM9IZeAAKbVYvt37bj2ET+it1SK6dFRCJOny6bizK1y03ceKMIUAgkPqLQE9yOP5DpDMpmpH1CmHMkcFk76yQFTuKYqnbAjOH2h0Ti82mRgYOoEAgVdVGW33bHzn3PBLQoAPcbAMppOyFHrH2flDMhoffcgDViwc6S4h9lx5ZutQIlDN8TOXrkEpSlvd5oxG0pGq5Qx7wiAbMkMiyHLuqvei0oTLVmIBBXGTqAUhDg/OFLCd0x4eQACM1HOcIleH9oZWCDiFDCpa/EqR5eo6QCnUG8t9scYMfrAF1MkZ/U2HlgjGxKVldvDjqqMAHiAMDxZbHQkQwTADj0SF/RC22IFR46HIz958TcHiCDa2COt6WY6wIOhiTvMRYZNDEcSHenwPN1hEKJFIhfnzELQlN5aSfSFbU9ddpvf3NGF8Zt4p28vPbHy4tQtuh2CNVMYvSjY/KT9TVJ5hg8lI4uFlvv7UUu4RN2MiQR0xgo3f4RdcOIsPFa2x3FUdFotxB2EM5keDlFgiyDo9GyRgB"
+    },
+    {
+      "type": "text",
+      "text": "この1枚なんだね。ベージュの背景に、赤い円と青緑の帯が写ってる。このとき、思っていたのと変わったことはあった？なかったなら、それでも大丈夫。[[photo:3]][[question:happening]]"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3940,
+    "cache_read_input_tokens": 9325,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 3940,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 193,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 193,
+        "cache_read_input_tokens": 9325,
+        "cache_creation_input_tokens": 3940,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3940,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 108
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

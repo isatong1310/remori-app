@@ -1,0 +1,10 @@
+import type { EditPlan, RemoriCue } from './edit-plan.mjs';
+import type { Activity } from './activity.mjs';
+export const SCENE_SOUND_PEAK: number;
+export const SCENE_SOUND_GAIN: number;
+export type SceneSoundTake = { file: string; seconds: number; hitAt: number; sourceId: string; sourcePeak: number };
+export type SceneSoundLibrary = Partial<Record<Activity, { anchorProgress: number; takes: SceneSoundTake[] }>>;
+export type SceneSound = { activity: Activity; at: number; duration: number; file: string; sourceId: string;
+  sourceSeconds: number; sourcePeak: number; trimBefore: number; hitAt: number; playbackRate: 1 };
+export function sceneSoundCues(edit: EditPlan, files: { name: string; sizeInBytes: number }[], onlyCue?: RemoriCue, library?: SceneSoundLibrary): SceneSound[];
+export function sceneSoundVolumeAt(edit: Pick<EditPlan, 'audio' | 'captions' | 'music'>, sound: SceneSound, seconds: number, fps?: number): number;

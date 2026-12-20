@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdsmkujG71di5G7cHa5x",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSxAcKEAgTGAI4AUIIdGhpbmtpbmcSDJLXUBeTTBi+2Rj2rhoMY6YwbZmWCM3qwRJ7IjDF+5wyqYBZJwL1Mx2sbbZPVpvSg7ua/ygKLnVmwdNQW32b3bVYMxXZeSxfwOdHCmYq4QZliPttsSk19zZfy9k0nPDimyUNBKMyMcoqzMzwFry+Wgot1V/GA1oJxx55hX4h102yciMaumB/MYJj+SHPtLkwDxKTo8drLUUu8NneDGce81HjR9F/a3tirQ8PTuDq0YkdRq5NrgPFkbHYzy1v9wJOyE7aoYfE1T4wKiUulOcvIgc54naNiN9qyfE7GmzyGpdgo2qczD1JPhOGtOF16TIF2yI7SCEwZvqtEPL1ns5sPw54yl5UZAyltDE1bhDJAakh/u8m/U3CwVFxdj4fcewtyO46bsL5aRDPINqNZf6fxIYBmai0vJtOJ/3RNl0F/v9h2gRsRf44zKxhgJmSahZE4jeERIYOeDqDMKvMbEMe6aukGLlySd4q/TPhzmD60JBi4F5MrNkGBi/yTzS41IgxfMAK0pR3bPrdms527CUSiOyDiLo+pj1q59lPTe+hRM2+yAfobzjVyU2xB2zhtWtGDlt+PauYoXeV7P+f9ewoIcJnvRJB1W5NFh2zcoWwArs79HHXCJwskzgbtPKmWpba+pNWnBiaXqOAUayES7wpKaDqhzNu3+64yKhaz/ZjYK1teSrZbbsx1SINNHAjxlYoYWvFQuAHnBWGDygS/nMyikmyPySbZrvj/G3+mqoIzjv4A4TTA/8huFZXPvjXabynhTUCmmzzY4aETWt3u1tqkLRjaud6jVFE+iI+eRgblZpYxfyJRmUl9OMUbu6+HKyiwCpGjfncVVkrfaA7ZpjQkms8lbdr3qLR2tqmlofuA0p6OsHiZvxRVRUgjDLSbpRAw3jaFa48g2Ogc24L/W2PslK6q1sKeEd7VfU4PFI93sp0kDjgJMELqpieEcWbBDqS3QNDqyx9EFXpQNo2vipE05R8z2h3+q8py2jo4p3gy6S2rowmncKeU8MqDX9l47AfYuSUOakIZHy7Sfx+d/re+h6oICasKRlMhttzhg2ZxwvX+4uBFhwfGaMnY+wUYLXxnU8SutowxGqHBRKa6lkpEp8y2Dhf16zy43il3V3dgKLq8l4wBzmd4NBrZ3meNoZ7G/LR+aNWA9j6d/2LX3+RFJqmzrTm90thVMWk8HGPYGBhKwBNDnmB5CtM53I4aCxZDmovXVE6lFAV5o05Aah52CJgCvOrW1T10i43UlA/n1zjGAE="
+    },
+    {
+      "type": "text",
+      "text": "この動画を選んでくれたんだね。カラーバーの上を、斜めの虹色の線が動いていく6秒間だ。"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5096,
+    "cache_read_input_tokens": 9325,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 5096,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 123,
+        "cache_read_input_tokens": 9325,
+        "cache_creation_input_tokens": 5096,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5096,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 77
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

@@ -1,0 +1,51 @@
+# Codex のプルリクエストを Claude が確かめ、社長あてにコメントする。
+# API の料金が別にかかるので、ふだんは Claude Code の中で手動で確かめる（2026-10-08 社長決定）。
+# これは社長が長く留守にするときだけ、Actions の「Run workflow」で番号を入れて動かす。鍵 ANTHROPIC_API_KEY が要る。
+# PR のコードは pr/ に置いて読むだけで、実行はしない。
+name: Codexの成果を確かめる
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 確かめるプルリクエストの番号
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: codex-review-${{ inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            docs
+            AGENTS.md
+            CLAUDE.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ inputs.pr }}/head
+          path: pr
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --ignore-scripts @anthropic-ai/sdk@0.131.0
+      - run: node .github/scripts/codex-review.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr }}
+          PR_DIR: pr

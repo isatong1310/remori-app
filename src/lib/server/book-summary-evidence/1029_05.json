@@ -1,0 +1,15 @@
+{
+  "request": "1029_05",
+  "base": "codex/1029-04-self-test",
+  "environment": "Windows・ローカル。AIとDBはテスト内で差し替え。本番DBへの書き込み・SQL適用なし",
+  "measurements": [
+    { "trips": 10, "conversationMemoryCharacters": 5504, "conversationMemoryUtf8Bytes": 16260, "tripCards": 2, "bookSummaries": 1, "talkMemoryCharacters": 361, "insightMemoryCharacters": 1062, "bookGenerationCharacters": 1002 },
+    { "trips": 50, "conversationMemoryCharacters": 5504, "conversationMemoryUtf8Bytes": 16260, "tripCards": 2, "bookSummaries": 1, "talkMemoryCharacters": 361, "insightMemoryCharacters": 1062, "bookGenerationCharacters": 1002 },
+    { "trips": 100, "conversationMemoryCharacters": 5505, "conversationMemoryUtf8Bytes": 16261, "tripCards": 2, "bookSummaries": 1, "talkMemoryCharacters": 361, "insightMemoryCharacters": 1062, "bookGenerationCharacters": 1002 }
+  ],
+  "measurementScope": "実際の入力組み立て関数へ合成データを渡した結果。固定の人格・道具定義・現在進行中の会話は除外。トークン数ではなくUTF-16文字数とUTF-8バイト数。10→100旅の差は振り返る回数の数字1文字。DBから読むメタデータの総量一定は保証しない",
+  "limits": { "cardCharactersEach": 2400, "cards": 2, "noteCharacters": 1800, "bookCharacters": 1200, "sessionPlanCharacters": 2400, "bookGenerationSourceCards": 6, "bookOutputCharacters": 900, "talkAndInsightMaterialCharacters": 7000 },
+  "screenshots": "mobile/review/1029_05（開錠前・本文・準備中・長文）",
+  "database": "book_summariesを新設するSQLはPR本文のみ。既存テーブルの列・supabase/は変更しない",
+  "confirmationRule": "記憶ノートは異なる2旅以上で本人がyesと答えた同一ラベルだけ。新しい推測・否定したラベルを入れず、最大6項目・根拠各2旅。旧版ノートは再構成するまでAIに渡さない"
+}

@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011Cgdpx9QzynxCbUqtpavzx",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"summary\":\"カラーバーの上を斜めの虹色の線が動き、白と黒の四角が点滅する。左上にタイムコードが表示される。\",\"label\":\"カラーバー\",\"sure\":true,\"notice\":\"画面の文字は左上のタイムコード（00:00:00.000など）のみ判読可能。\",\"moments\":[{\"from\":0,\"to\":3,\"what\":\"斜めの虹色の線が左上から右下へ動き、白い四角が点滅する\",\"energy\":3,\"sure\":true},{\"from\":3,\"to\":6,\"what\":\"虹色の線の向きが変わり、灰色の帯と黒い四角が入れ替わり表示される\",\"energy\":4,\"sure\":true}],\"best\":{\"from\":0,\"to\":3},\"face\":{\"x\":null,\"y\":null},\"sharp_at\":0}"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4556,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 268,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

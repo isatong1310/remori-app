@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011Cgdpx39DkKRtHbApaDEHs",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"summary\":\"カラーバーの上を斜めの虹色の線が動き、白と黒の四角が点滅し、右側に市松模様の帯がある映像。画面左上にタイムコードが表示される。\",\"label\":\"カラーバーと線\",\"sure\":true,\"notice\":null,\"moments\":[{\"from\":0,\"to\":2,\"what\":\"斜めの虹色の線が左上から右下へ動き、白い四角と黒い四角が交互に現れる\",\"energy\":3,\"sure\":true},{\"from\":2,\"to\":4,\"what\":\"虹色の線が右上へ向きを変え、灰色の帯が一時的に現れる\",\"energy\":4,\"sure\":true},{\"from\":4,\"to\":6,\"what\":\"虹色の線が複数の角度で動き、画面全体の要素が切り替わる\",\"energy\":3,\"sure\":true}],\"best\":{\"from\":1,\"to\":4},\"face\":{\"x\":null,\"y\":null},\"sharp_at\":0}"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4556,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 314,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

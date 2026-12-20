@@ -1,0 +1,5191 @@
+@import "tailwindcss";
+
+/* REMORI A-2（白と赤が主役の現代のお守り）。色・寸法・動きは design/from-chatgpt/app-ui-a2/tokens/tokens.css と spec.md に合わせる */
+:root {
+  --color-background: #fffefc;
+  --color-surface: #ffffff;
+  --color-brand-red: #fc1a1c; /* 紐・結び・模様の飾り専用。文字や白文字ボタンには使わない */
+  --color-action-red-deep: #c91e28; /* 白文字の操作ボタン・小さな赤い文字 */
+  --color-action-red-pressed: #ac1821;
+  --color-action-red-soft: #fff0ee;
+  --color-ink: #332d2b;
+  --color-ink-muted: #685d58;
+  --color-gold: #c5a264;
+  --color-gold-soft: #d8c499;
+  --color-line: #e5d9c9;
+  --color-input-border: #8c7970;
+  --color-surface-warm: #f7f2ea;
+  --color-surface-disabled: #efeae4;
+  --radius-action: 10px 18px 10px 18px;
+  --shadow-paper: 2px 4px 0 #e5d9c94d, 0 8px 18px #332d2b08;
+  --shadow-action: 0 4px 0 #c91e2820;
+  --motion-press: 100ms;
+  --motion-page: 220ms;
+  --motion-enter: 320ms;
+  --motion-remori: 600ms;
+  --ease-soft: cubic-bezier(0.22, 0.68, 0.23, 1);
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-deep: var(--color-action-red-deep);
+  --font-sans: var(--font-ja), "Hiragino Maru Gothic ProN", sans-serif;
+}
+
+html {
+  background: #f0eeeb;
+}
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-ja), "Hiragino Maru Gothic ProN", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.7;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.latin {
+  font-family: var(--font-latin), var(--font-ja), sans-serif;
+  font-weight: 800;
+}
+
+/* ===== 画面の土台 ===== */
+.r-screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  flex-direction: column;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+  background: var(--color-background) url("/remori/textures/washi-light.webp") repeat;
+}
+.r-screen::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 285px;
+  background: url("/remori/patterns/seigaiha.svg") repeat;
+  opacity: 0.06;
+  mask-image: linear-gradient(transparent, #000);
+  z-index: -1;
+  pointer-events: none;
+}
+.r-haze,
+.r-cloud {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.r-haze {
+  top: 31px;
+  right: -50px;
+  width: 180px;
+  height: 96px;
+  opacity: 0.27;
+}
+.r-haze.left {
+  top: 377px;
+  left: -65px;
+  right: auto;
+  opacity: 0.42;
+}
+.r-cloud {
+  top: 208px;
+  right: -49px;
+  width: 150px;
+  height: 92px;
+  opacity: 0.42;
+}
+
+.r-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 4px;
+  padding: calc(12px + env(safe-area-inset-top)) 14px 4px;
+  background: linear-gradient(var(--color-background) 72%, transparent);
+}
+.r-nav-title {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.r-nav-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.r-icon-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: transparent;
+}
+.r-icon {
+  display: inline-block;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  vertical-align: middle;
+}
+
+.r-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 24px 24px;
+}
+.r-content > * {
+  flex-shrink: 0;
+}
+.r-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: 17px 24px calc(20px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--color-background) 22%);
+}
+.r-footer-note {
+  margin-top: 11px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* ===== 文字 ===== */
+.r-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.035em;
+  color: var(--color-ink-muted);
+}
+.r-heading {
+  font-size: 26px;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+}
+.r-heading.big {
+  font-size: 30px;
+}
+.r-heading-compact {
+  font-size: 24px;
+}
+.r-heading.center,
+.r-center {
+  text-align: center;
+}
+.r-lead {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.r-caption {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+}
+.r-muted {
+  color: var(--color-ink-muted);
+}
+
+/* ===== お守り袋のカードと結び ===== */
+.r-pouch {
+  position: relative;
+  isolation: isolate;
+  padding: 27px 23px 22px;
+  filter: drop-shadow(0 5px 6px #332d2b08);
+}
+.r-pouch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/remori/ornaments/omamori-card.svg") center / 100% 100% no-repeat;
+}
+.r-pouch::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  z-index: -1;
+  width: 74px;
+  height: 70px;
+  background: url("/remori/patterns/seigaiha.svg") repeat;
+  opacity: 0.09;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  pointer-events: none;
+}
+.r-pouch p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.r-knot {
+  position: absolute;
+  top: -18px;
+  left: calc(50% - 26px);
+  width: 52px;
+  height: 34px;
+}
+
+/* ===== REMORI ===== */
+/* キャッチコピー：テキストロゴのすぐ上（10/21） */
+.r-tagline {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-muted);
+}
+.r-logo {
+  margin: 4px auto 0;
+  width: min(250px, 66vw);
+}
+.r-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: logo-ribbon 900ms var(--ease-soft) 1 both;
+}
+.r-hero {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 260px;
+  height: 235px;
+  margin: 3px auto 0;
+}
+.r-hero::before {
+  content: "";
+  position: absolute;
+  inset: 8px 2px 2px;
+  background: #fff url("/remori/patterns/seigaiha.svg") repeat;
+  opacity: 0.16;
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 22px);
+}
+.r-hero .r-halo {
+  position: absolute;
+  inset: 6px -8px;
+  background: radial-gradient(ellipse, #fff 20%, #ffffffd9 44%, transparent 73%);
+}
+.r-hero .r-mascot {
+  position: absolute;
+  top: -2px;
+  left: 9px;
+  z-index: 1;
+  width: 242px;
+  height: 242px;
+  object-fit: contain;
+}
+.r-hero > .r-knot {
+  top: -10px;
+  z-index: 2;
+  width: 50px;
+  height: 33px;
+  left: calc(50% - 25px);
+}
+.r-hero.small {
+  width: 200px;
+  height: 165px;
+}
+.r-hero.small .r-mascot {
+  top: -3px;
+  left: 10px;
+  width: 180px;
+  height: 180px;
+}
+.r-hero.small > .r-knot {
+  width: 43px;
+  height: 28px;
+  left: calc(50% - 21.5px);
+}
+.r-hero.tiny {
+  width: 130px;
+  height: 132px;
+}
+.r-hero.tiny::before,
+.r-hero.tiny > .r-knot {
+  display: none;
+}
+.r-hero.tiny .r-mascot {
+  top: -5px;
+  left: -5px;
+  width: 140px;
+  height: 140px;
+}
+
+/* ===== ボタン ===== */
+.r-primary {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--radius-action);
+  background: var(--color-action-red-deep);
+  box-shadow: var(--shadow-action);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.4;
+  transition: transform var(--motion-press), background var(--motion-press);
+}
+.r-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  background: var(--color-action-red-pressed);
+  box-shadow: none;
+}
+.r-primary:disabled {
+  background: var(--color-surface-disabled);
+  color: var(--color-ink-muted);
+  box-shadow: none;
+  cursor: default;
+}
+.r-primary .r-icon {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+.r-primary:disabled .r-icon {
+  filter: none;
+  opacity: 0.6;
+}
+.r-secondary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.r-secondary:disabled {
+  opacity: 0.5;
+}
+.r-text-button {
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.r-text-button:disabled {
+  opacity: 0.5;
+}
+.r-inline-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ===== 入力 ===== */
+.r-form-card {
+  padding: 23px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-paper);
+}
+.r-label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+.r-field {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 15px;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.r-field::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+textarea.r-field {
+  resize: none;
+}
+.r-field[aria-invalid="true"] {
+  border: 2px solid var(--color-action-red-deep);
+}
+.r-field-note {
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--color-ink-muted);
+}
+.r-error {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-action-red-deep);
+  animation: fade-in 180ms ease 1;
+}
+
+.r-otp {
+  position: relative;
+  height: 61px;
+}
+.r-otp-boxes {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.r-otp-boxes span {
+  display: grid;
+  width: 43px;
+  height: 58px;
+  place-items: center;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 10px;
+  background: #fff;
+  font: 800 26px var(--font-latin), sans-serif;
+}
+.r-otp[aria-invalid="true"] .r-otp-boxes span {
+  border: 2px solid var(--color-action-red-deep);
+}
+.r-otp input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.01;
+  font-size: 24px;
+}
+.r-otp:focus-within {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* ===== 段階の表示 ===== */
+.r-stepper {
+  display: flex;
+  height: 42px;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+.r-stepper span {
+  position: relative;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+.r-stepper .active {
+  border: 1px solid #fc1a1c33;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--color-ink);
+}
+.r-stepper i {
+  width: 46px;
+  height: 25px;
+  background: url("/remori/ornaments/thread-divider.svg") center / 170px 30px;
+}
+.r-stepper span > .r-knot {
+  top: 27px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 19px;
+}
+.r-regsteps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.r-regsteps span {
+  padding: 3px 7px;
+}
+.r-regsteps .active {
+  border: 1px solid var(--color-action-red-deep);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--color-action-red-deep);
+}
+.r-regsteps i {
+  width: 13px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+/* ===== カレンダー ===== */
+.r-cal {
+  padding: 14px 10px 17px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #fff;
+}
+.r-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font: 800 19px var(--font-latin), sans-serif;
+}
+.r-cal-week,
+.r-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+.r-cal-week {
+  height: 30px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.r-cal-day {
+  display: grid;
+  width: 100%;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: 800 16px var(--font-latin), sans-serif;
+}
+.r-cal-day.faint {
+  color: var(--color-ink-muted);
+  opacity: 0.55;
+}
+.r-cal-day.in-range {
+  background: var(--color-action-red-soft);
+}
+.r-cal-day.selected {
+  background: var(--color-action-red-deep);
+  color: #fff;
+  opacity: 1;
+}
+.r-cal-day:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ===== 選択肢 ===== */
+.r-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.r-chip {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+.r-chip[aria-pressed="true"] {
+  border: 2px solid var(--color-action-red-deep);
+  background: var(--color-action-red-soft);
+}
+.r-chip .r-icon {
+  width: 18px;
+}
+.r-days-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 14px;
+}
+.r-days-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.r-days-stepper button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 12px;
+  background: #fff;
+  font: 800 20px var(--font-latin), sans-serif;
+}
+.r-days-stepper button:disabled {
+  opacity: 0.35;
+}
+
+.r-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+}
+.r-summary-row:last-child {
+  border: 0;
+}
+
+/* ===== 写真・動画 ===== */
+.r-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.r-photo-cell {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  border: 2px solid var(--color-action-red-deep);
+  border-radius: 12px;
+  background: var(--color-surface-warm);
+}
+.r-photo-cell img,
+.r-photo-cell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.r-check-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-action-red-deep);
+  color: #fff;
+  font: 800 13px var(--font-latin), sans-serif;
+}
+.r-remove {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+.r-remove span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #332d2bcc;
+}
+.r-remove img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+.r-duration {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #332d2b;
+  color: #fff;
+  font: 800 12px var(--font-latin), sans-serif;
+}
+.r-media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.r-media-row {
+  display: flex;
+  min-height: 84px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 13px;
+  background: #fff;
+  text-align: left;
+}
+.r-media-row .r-thumb {
+  width: 84px;
+  height: 68px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--color-surface-warm);
+}
+.r-media-row .r-thumb img,
+.r-media-row .r-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.r-media-row .r-row-label {
+  flex: 1;
+  font-size: 14px;
+}
+.r-checkbox {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 11px;
+  background: #fff;
+}
+.r-media-row[aria-pressed="true"] .r-checkbox {
+  border-color: var(--color-action-red-deep);
+  background: var(--color-action-red-deep);
+}
+.r-media-row[aria-pressed="true"] .r-checkbox img {
+  filter: brightness(0) invert(1);
+}
+
+/* ===== 会話 ===== */
+.r-talk-hero {
+  transition: height var(--motion-page) var(--ease-soft);
+}
+.r-msg-me {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 14px;
+  margin-left: 32px;
+  border: 1px solid #fc1a1c44;
+  border-radius: 17px 7px 10px 17px;
+  background: #fff;
+  box-shadow: var(--shadow-paper);
+  animation: card-in var(--motion-enter) var(--ease-soft) 1;
+}
+.r-msg-me p,
+.r-msg-remori p {
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.r-msg-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.r-msg-label i {
+  width: 14px;
+  height: 1px;
+  background: var(--color-gold);
+}
+.r-msg-remori {
+  animation: card-in var(--motion-enter) var(--ease-soft) 1;
+}
+.r-msg-photo {
+  margin-bottom: 10px;
+  width: 168px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow-paper);
+}
+.r-msg-photo img,
+.r-msg-photo video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.r-thinking {
+  display: flex;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.r-thinking i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-action-red-deep);
+  animation: think 1600ms ease-in-out 3;
+}
+.r-thinking i:nth-child(2) {
+  animation-delay: 160ms;
+}
+.r-thinking i:nth-child(3) {
+  animation-delay: 320ms;
+}
+.r-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 13px;
+  background: #fff;
+}
+.r-composer textarea {
+  width: 0;
+  min-height: 46px;
+  max-height: 128px;
+  flex: 1;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: none;
+}
+.r-composer textarea:focus-visible {
+  outline: none;
+}
+.r-composer textarea::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+.r-composer .r-primary {
+  width: 84px;
+  min-height: 48px;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 9px;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+/* ===== この旅のあなた（絵馬） ===== */
+/* 屋根（と紐の穴）は高さを固定し、下の枠だけ文字に合わせて伸ばす。1枚の絵を伸ばすと、長い文で屋根と穴が見出しに重なる（社長 10/15「テキストとデザインが被ってる」） */
+.r-ema {
+  position: relative;
+  isolation: isolate;
+  min-height: 216px;
+  padding: 50px 25px 25px;
+  animation: card-in var(--motion-enter) var(--ease-soft) 1;
+}
+.r-ema::before,
+.r-ema::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+}
+.r-ema::before {
+  top: 0;
+  height: 56px;
+  background: url("/remori/ornaments/ema-roof.svg") center / 100% 100% no-repeat;
+}
+.r-ema::after {
+  top: 55px;
+  bottom: 0;
+  background: #fff;
+  border: 1.7px solid var(--color-gold, #c5a264);
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+}
+.r-ema h2 {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 1.6;
+}
+.r-ema p {
+  margin-top: 11px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.r-ema .r-ema-inner-title {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-line, rgba(120, 100, 80, 0.3));
+}
+.r-ema .r-ema-inner {
+  margin-top: 6px;
+}
+.r-choice-list {
+  display: grid;
+  gap: 10px;
+}
+.r-choice-list .r-secondary {
+  justify-content: space-between;
+  padding: 10px 18px;
+}
+.r-choice-list .r-secondary[aria-pressed="true"] {
+  border: 2px solid var(--color-action-red-deep);
+  background: var(--color-action-red-soft);
+}
+
+/* ===== 動画・状態 ===== */
+.r-video {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 15px;
+  background: var(--color-surface-warm);
+  box-shadow: var(--shadow-paper);
+}
+.r-video video,
+.r-video img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.r-video.portrait {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #000;
+}
+.r-video.portrait video,
+.r-video.portrait img {
+  width: auto;
+  max-width: 100%;
+  /* 動画の文字がアプリの中でも読める大きさになるよう、縦の枠を大きめに（Codexの見直し 1013_02） */
+  height: min(68dvh, 620px);
+  aspect-ratio: 9 / 16;
+}
+
+/* 結ぶ（画面20〜24） */
+.r-tie {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  margin-top: -6px;
+}
+.r-tie-cord {
+  width: 38%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-brand-red);
+}
+.r-tie-knot.r-knot {
+  position: static;
+  width: 0;
+  opacity: 0;
+}
+.r-tie.tying .r-tie-cord.left {
+  animation: tie-left 280ms var(--ease-soft) forwards;
+}
+.r-tie.tying .r-tie-cord.right {
+  animation: tie-right 280ms var(--ease-soft) forwards;
+}
+.r-tie.tying .r-tie-knot {
+  animation: tie-knot 380ms var(--ease-soft) 280ms forwards;
+}
+@keyframes tie-left {
+  to {
+    width: 22%;
+    transform: translateX(10px);
+  }
+}
+@keyframes tie-right {
+  to {
+    width: 22%;
+    transform: translateX(-10px);
+  }
+}
+@keyframes tie-knot {
+  0% {
+    width: 0;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  63% {
+    width: 52px;
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    width: 52px;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.r-seal {
+  justify-self: center;
+  margin: 0 auto;
+  padding: 6px 14px;
+  border: 2px solid var(--color-action-red-deep);
+  border-radius: 8px;
+  color: var(--color-action-red-deep);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  transform: rotate(-4deg);
+  animation: seal-in 320ms var(--ease-soft) 1;
+}
+@keyframes seal-in {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.4);
+  }
+}
+.r-trip-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.r-trip-card {
+  margin: 0;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-paper);
+  animation: page-in var(--motion-enter) var(--ease-soft) both;
+}
+.r-trip-card:nth-child(2) {
+  animation-delay: 80ms;
+}
+.r-trip-card:nth-child(3) {
+  animation-delay: 160ms;
+}
+.r-trip-card img,
+.r-trip-card-empty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--color-surface-warm);
+}
+.r-trip-card figcaption {
+  padding: 6px 4px;
+  font-size: 12px;
+  text-align: center;
+}
+.r-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 13px;
+}
+.r-status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.r-status-line .r-icon {
+  width: 18px;
+  height: 18px;
+}
+.r-error-symbol {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: #fff;
+}
+.r-error-symbol .r-icon {
+  width: 28px;
+  height: 28px;
+}
+.r-bottom-guide {
+  position: relative;
+  width: 300px;
+  height: 180px;
+  margin: 0 auto;
+}
+.r-bottom-guide > img {
+  width: 300px;
+  height: 180px;
+}
+.r-bottom-guide-label {
+  position: absolute;
+  top: 83px;
+  left: 104px;
+  display: grid;
+  width: 92px;
+  height: 26px;
+  place-items: center;
+  background: #fff;
+  font: 800 11px var(--font-latin), sans-serif;
+}
+.r-hint {
+  padding: 15px 17px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.r-date-tag {
+  align-self: center;
+  padding: 5px 12px;
+  border: 1px solid #fc1a1c66;
+  border-radius: 4px;
+  background: #fff;
+  font: 800 13px var(--font-latin), sans-serif;
+}
+
+/* ===== トップ（事前登録のページ） ===== */
+.r-lp-cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-lp-cards li {
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-brand-red);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.r-text-link {
+  color: var(--color-action-red-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.r-legal h2 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+}
+.r-legal p,
+.r-legal li {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.r-legal ul {
+  margin: 0;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+.r-legal li + li {
+  margin-top: 4px;
+}
+.r-legal-table {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-line);
+}
+.r-legal-table > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.r-legal-table dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+.r-legal-table dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+/* 下書きで社長が決める所の印。公開する前にすべて外す */
+.r-legal-todo {
+  background: #fff1a8;
+  color: inherit;
+}
+.r-lp-section {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.r-lp-section .r-heading {
+  font-size: 21px;
+}
+.r-lp-book-reason {
+  margin-top: 12px;
+  color: var(--color-ink-muted);
+}
+.r-renewal-image {
+  display: block;
+  width: 100%;
+  max-width: 342px;
+  height: auto;
+  margin-inline: auto;
+}
+.r-lp-set-illustration {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.r-lp-touch-sequence {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+.r-lp-touch-arrow {
+  color: var(--color-ink-muted);
+  font-size: 24px;
+  line-height: 1;
+}
+@media (min-width: 640px) {
+  .r-lp-touch-sequence {
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  }
+  .r-lp-touch-arrow {
+    transform: rotate(-90deg);
+  }
+}
+.r-lp-list {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.r-lp-list li {
+  position: relative;
+  padding-left: 18px;
+}
+.r-lp-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--color-brand-red);
+  border-radius: 50%;
+}
+.r-lp-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.r-lp-steps li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.r-lp-step-word {
+  color: var(--color-action-red-deep);
+  font-size: 15px;
+}
+.r-lp-price {
+  padding: 16px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+.r-lp-amount {
+  margin: 0;
+  font-size: 30px;
+}
+.r-lp-amount .latin {
+  font-size: 34px;
+}
+.r-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.r-consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--color-action-red-deep);
+}
+.r-lp-faq {
+  border-bottom: 1px solid var(--color-line);
+  padding: 2px 2px 10px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.r-lp-faq summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.r-lp-faq summary:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.r-lp-faq p {
+  margin: 8px 0 0;
+  color: var(--color-ink-muted);
+}
+
+/* ===== 地図（MapLibre・REMORIの配色は map-style.ts） ===== */
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #fbf6ee;
+  box-shadow: inset 0 0 0 4px #fffefc;
+}
+.map-canvas {
+  height: 280px;
+  width: 100%;
+}
+.map-canvas .maplibregl-canvas {
+  outline: none;
+}
+.map-canvas .maplibregl-cooperative-gesture-screen {
+  background: #332d2b8c;
+  font: 700 14px var(--font-ja), sans-serif;
+}
+.map-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.map-zoom button,
+.map-locate {
+  border: 1px solid var(--color-line);
+  background: #fffefcf2;
+  color: var(--color-ink);
+  box-shadow: 0 2px 8px #332d2b14;
+  transition: transform var(--motion-press) ease;
+}
+.map-zoom button:active,
+.map-locate:active {
+  transform: scale(0.94);
+}
+.map-zoom button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  font: 800 19px var(--font-latin), sans-serif;
+  line-height: 1;
+}
+.map-locate {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font: 700 12px var(--font-ja), sans-serif;
+}
+.map-credit {
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  z-index: 2;
+  font-size: 8.5px;
+  color: var(--color-ink-muted);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.map-pin {
+  position: relative;
+  width: 44px;
+  height: 54px;
+  cursor: grab;
+}
+.map-pin-body {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 3px 4px #ac182133);
+}
+.map-pin-shadow {
+  position: absolute;
+  left: 13px;
+  bottom: 1px;
+  width: 18px;
+  height: 6px;
+  border-radius: 50%;
+  background: #332d2b;
+  opacity: 0.16;
+}
+.map-pin-ring {
+  position: absolute;
+  left: 2px;
+  bottom: -16px;
+  width: 40px;
+  height: 20px;
+  border: 2px solid #fc1a1c;
+  border-radius: 50%;
+  opacity: 0;
+}
+.map-pin.dropping .map-pin-body {
+  animation: pin-drop 520ms var(--ease-soft) 1;
+}
+.map-pin.dropping .map-pin-shadow {
+  animation: pin-shadow 520ms var(--ease-soft) 1;
+}
+.map-pin.dropping .map-pin-ring {
+  animation: pin-ring 900ms ease-out 300ms 1;
+}
+@keyframes pin-drop {
+  0% {
+    transform: translateY(-34px);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes pin-shadow {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.1);
+  }
+}
+@keyframes pin-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* ===== 動き ===== */
+.r-enter {
+  animation: page-in var(--motion-page) var(--ease-soft) 1;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes logo-ribbon {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(4px) scale(0.97);
+  }
+  70% {
+    transform: translateY(0) scale(1.015);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes remori-in {
+  from {
+    transform: translateY(6px);
+  }
+}
+@keyframes think {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* REMORIの小さな動き（1012_05の動きの表。操作や画面が変わるたびに1回。待機中のループはしない） */
+.r-hero .r-mascot,
+.h-hero .r-mascot {
+  transform-origin: 50% 91.8%;
+}
+.r-mascot.m-normal,
+.r-mascot.m-remember {
+  animation: remori-in var(--motion-remori) var(--ease-soft) 1;
+}
+.r-mascot.m-book,
+.r-mascot.m-nod,
+.r-mascot.m-cherish {
+  animation: remori-bow 600ms var(--ease-soft) 1;
+}
+.r-mascot.m-happy {
+  animation: remori-hop 600ms var(--ease-soft) 1;
+}
+.r-mascot.m-think {
+  animation: remori-tilt 600ms var(--ease-soft) 1;
+}
+.r-mascot.m-offer {
+  animation: remori-offer 420ms var(--ease-soft) 1;
+}
+@keyframes remori-bow {
+  0% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes remori-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes remori-tilt {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes remori-offer {
+  0% {
+    opacity: 0.6;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* REMORIをタップしたら、小さく跳ねて応える（社長 10/13「メモリートを、タップしたら、なんか動く」） */
+.r-mascot {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.r-mascot.tapped {
+  animation: remori-tap 620ms var(--ease-soft) 1;
+}
+@keyframes remori-tap {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+  60% {
+    transform: translateY(0) rotate(2deg);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+}
+/* 押したときに、小さく沈む（操作ごとの手ごたえ） */
+.r-secondary:active:not(:disabled),
+.r-text-button:active:not(:disabled),
+.h-shelf-item:active,
+.h-tab:active {
+  transform: scale(0.97);
+  transition: transform 120ms var(--ease-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== 持っている本（06）とページ一覧（07） ===== */
+.r-book-cover {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 150px;
+  align-items: center;
+  gap: 19px;
+  padding: 22px 20px 22px 26px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 7px 18px 18px 7px;
+  background: #fff;
+  box-shadow: 3px 4px 0 #eee7dd, 6px 7px 0 #fff, 7px 8px 0 var(--color-line);
+  color: var(--color-ink);
+  text-align: left;
+}
+.r-book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 10px;
+  width: 1px;
+  background: var(--color-gold);
+  opacity: 0.45;
+}
+.r-book-cover::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 93px;
+  height: 90px;
+  background: url("/remori/patterns/seigaiha.svg");
+  opacity: 0.1;
+  pointer-events: none;
+}
+.r-book-cover h2 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+.r-cover-image {
+  width: 92px;
+  height: 104px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 44px 44px 5px 5px;
+  background: var(--color-surface-warm) url("/remori/patterns/seigaiha.svg");
+}
+.r-cover-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.r-book-cover > .r-knot {
+  top: -12px;
+  right: 18px;
+  left: auto;
+  width: 38px;
+  height: 28px;
+}
+.r-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 12px;
+  margin-top: 8px;
+}
+.r-page-tile {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 137px;
+  min-width: 0;
+  padding: 19px 10px 12px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.r-page-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/remori/ornaments/omamori-card.svg") 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(1px 3px 0 #e5d9c966);
+}
+.r-tile-photo {
+  width: 100%;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--color-surface-warm) url("/remori/patterns/seigaiha.svg");
+}
+.r-tile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.r-page-tile h3 {
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r-tile-note {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+.r-page-tile > .r-knot {
+  top: -12px;
+  left: calc(50% - 16px);
+  width: 33px;
+  height: 23px;
+}
+.r-number {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font: 800 12px var(--font-latin), sans-serif;
+}
+.r-page-tile.empty {
+  padding: 21px 14px;
+  border: 1px dashed var(--color-input-border);
+  border-radius: 8px 18px 12px 18px;
+  background: #ffffffb3;
+}
+.r-page-tile.empty::before {
+  display: none;
+}
+
+/* ===== 話したことを読み返す ===== */
+.r-talklog {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.r-talklog-toggle {
+  justify-content: space-between;
+  padding: 10px 18px;
+}
+.r-talklog-body {
+  display: grid;
+  gap: 14px;
+}
+
+/* ===== ホーム（1012_05：本を抱えたREMORI・本をめくる・本棚・下のタブ） ===== */
+.h-app {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+.h-nav {
+  position: relative;
+  padding: calc(20px + env(safe-area-inset-top)) 64px 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.h-nav small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-close {
+  position: absolute;
+  right: 14px;
+  top: calc(12px + env(safe-area-inset-top));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: none;
+}
+.h-svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.h-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  /* 下のタブ（72px）に隠れないように */
+  padding: 24px 24px calc(92px + env(safe-area-inset-bottom));
+}
+.h-greeting {
+  text-align: center;
+}
+.h-greeting h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+}
+.h-greeting p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+.h-shelf-mode .h-greeting h1,
+.h-opening .h-greeting h1,
+.h-profile .h-greeting h1 {
+  font-size: 28px;
+}
+.h-hero {
+  position: relative;
+  width: min(290px, 100%);
+  aspect-ratio: 1;
+}
+.h-hero::before {
+  content: "";
+  position: absolute;
+  inset: 6% 1% 1.5%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff 15%, #f7f2ea80 58%, transparent 72%);
+}
+.h-hero .r-mascot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.h-hero.small {
+  width: 200px;
+}
+/* 本棚と、手元の本に戻る案内を収める。 */
+.h-shelf-mode .h-hero {
+  width: min(210px, 62%);
+}
+.h-hero.swapping .r-mascot {
+  animation: remori-swap 640ms var(--ease-soft) 1;
+}
+@keyframes remori-swap {
+  0% {
+    transform: none;
+  }
+  37% {
+    transform: translateY(4px);
+    opacity: 0.55;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.h-book-hit {
+  position: absolute;
+  z-index: 2;
+  left: 31.25%;
+  top: 59.4%;
+  width: 47.2%;
+  height: 34.4%;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+}
+.h-tap-pip {
+  position: absolute;
+  left: 66%;
+  top: 58%;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-brand-red);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #fc1a1c16;
+}
+.h-tap-pip::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--color-brand-red);
+}
+.h-tap-pip.pulse {
+  animation: pip-once 900ms var(--ease-soft) 300ms 1;
+}
+@keyframes pip-once {
+  50% {
+    box-shadow: 0 0 0 12px #fc1a1c10;
+  }
+}
+.h-touch-hint {
+  position: relative;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-action-red-deep);
+}
+.h-touch-hint::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  height: 11px;
+  border-left: 1px solid var(--color-brand-red);
+}
+.h-summary {
+  text-align: center;
+}
+.h-summary h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.h-summary p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-wide {
+  width: 100%;
+  max-width: 342px;
+}
+.h-footnote {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+.h-book-purpose {
+  width: 100%;
+  max-width: 342px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.h-book-purpose p + p {
+  margin-top: 6px;
+  color: var(--color-ink-muted);
+}
+/* 開く演出：差し出す → 本が手前へ → 表紙が開く（合計1500ms。社長 10/13「もう少し、ゆっくりに」） */
+.h-opening.phase-2 .h-hero .r-mascot,
+.h-opening.phase-3 .h-hero .r-mascot {
+  opacity: 0.35;
+  transition: opacity 480ms var(--ease-soft);
+}
+.h-floating {
+  position: absolute;
+  z-index: 3;
+  left: 14%;
+  top: 26%;
+  width: 72%;
+  animation: cover-forward 540ms var(--ease-soft) 1 both;
+}
+.h-opening.phase-3 .h-floating .h-cover {
+  transform: perspective(800px) rotateY(-70deg);
+  opacity: 0.6;
+}
+@keyframes cover-forward {
+  from {
+    transform: translate(10%, 45%) scale(0.45);
+  }
+  to {
+    transform: rotate(-4deg);
+  }
+}
+.h-closing .h-main {
+  animation: book-close 320ms var(--ease-soft) 1 both;
+}
+@keyframes book-close {
+  to {
+    opacity: 0;
+    transform: scale(0.92) translateY(18px);
+  }
+}
+/* 本の表紙（CSSで描く。左にリング2つ） */
+.h-cover {
+  position: relative;
+  display: flex;
+  width: 114px;
+  height: 88px;
+  margin: 0 auto;
+  padding: 13px 4px 5px 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 5px 9px 9px 5px;
+  background: var(--color-background);
+  box-shadow: 2px 3px 0 #e5d9c9, 4px 5px 0 #fff;
+  transform-origin: 0 50%;
+  transition: transform 520ms var(--ease-soft), opacity 520ms var(--ease-soft);
+}
+.h-cover::before,
+.h-cover::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  width: 12px;
+  height: 5px;
+  border: 1.5px solid var(--color-gold-soft);
+  border-radius: 9px;
+  background: var(--color-background);
+}
+.h-cover::before {
+  top: 14px;
+}
+.h-cover::after {
+  bottom: 14px;
+}
+.h-cover .h-cover-knot {
+  position: static;
+  width: 21px;
+  height: 15px;
+}
+.h-cover strong {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.h-cover small {
+  font-size: 9px;
+  color: var(--color-ink-muted);
+}
+.h-cover.large {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 250 / 198;
+  box-shadow: 4px 5px 0 #e5d9c9, 8px 10px 0 #fff, 10px 12px 30px #332d2b18;
+}
+.h-cover.large .h-cover-knot {
+  width: 48px;
+  height: 30px;
+}
+.h-cover.large strong {
+  margin-top: 10px;
+  font-size: 24px;
+}
+.h-cover.large small {
+  font-size: 13px;
+}
+.h-cover.large::before,
+.h-cover.large::after {
+  left: -11px;
+  width: 25px;
+  height: 10px;
+  border-width: 3px;
+}
+.h-cover.large::before {
+  top: 36px;
+}
+.h-cover.large::after {
+  bottom: 36px;
+}
+/* 本棚（2冊以上） */
+.h-shelf {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  gap: 18px;
+  padding: 4px 14px 16px;
+  overflow-x: auto;
+  justify-content: center;
+  scroll-snap-type: x proximity;
+}
+.h-shelf::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  border-top: 2px solid var(--color-gold-soft);
+  border-radius: 3px;
+  background: var(--color-line);
+  box-shadow: 0 7px 12px #332d2b0a;
+}
+.h-shelf-item {
+  flex: none;
+  width: 131px;
+  padding: 6px 0 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  scroll-snap-align: center;
+}
+.h-shelf-item[aria-pressed="true"] .h-cover {
+  outline: 2px solid var(--color-action-red-deep);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+.h-shelf-label {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+}
+.h-shelf-item[aria-pressed="true"] .h-shelf-label {
+  color: var(--color-action-red-deep);
+}
+/* 本をめくる */
+.h-pager {
+  gap: 14px;
+}
+.h-pager-title {
+  text-align: center;
+}
+.h-pager-title h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.5;
+}
+.h-pager-title p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-sheet-wrap {
+  width: min(304px, 100%);
+  touch-action: pan-y;
+  user-select: none;
+}
+.h-sheet-wrap.next {
+  animation: sheet-next var(--motion-page) var(--ease-soft) 1;
+}
+.h-sheet-wrap.prev {
+  animation: sheet-prev var(--motion-page) var(--ease-soft) 1;
+}
+@keyframes sheet-next {
+  from {
+    opacity: 0.4;
+    transform: translateX(24px);
+  }
+}
+@keyframes sheet-prev {
+  from {
+    opacity: 0.4;
+    transform: translateX(-24px);
+  }
+}
+.h-sheet {
+  position: relative;
+  display: flex;
+  min-height: 414px;
+  padding: 24px 21px 22px 28px;
+  flex-direction: column;
+  isolation: isolate;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 7px 18px 18px 7px;
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 #f7f2ea, 5px 5px 0 #d8c499, 8px 8px 0 #fff, 9px 9px 0 #e5d9c9;
+}
+.h-sheet::before,
+.h-sheet::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 25px;
+  height: 10px;
+  border: 3px solid var(--color-gold-soft);
+  border-radius: 9px;
+  background: var(--color-background);
+  box-shadow: 0 2px 0 #fff;
+}
+.h-sheet::before {
+  top: 44px;
+}
+.h-sheet::after {
+  bottom: 44px;
+}
+.h-sheet-wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 145px;
+  height: 100px;
+  border-radius: 0 0 18px 0;
+  background: url("/remori/patterns/seigaiha.svg");
+  opacity: 0.09;
+}
+.h-page-top {
+  display: flex;
+  height: 32px;
+  margin-bottom: 16px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-stamp {
+  padding: 1px 8px;
+  border: 1.5px solid var(--color-action-red-deep);
+  border-radius: 5px 8px 4px 8px;
+  color: var(--color-action-red-deep);
+  font-size: 19px;
+  transform: rotate(-3deg);
+}
+.h-photo {
+  height: 186px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface-warm) url("/remori/textures/washi-light.webp");
+}
+.h-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-photo-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-trip-name {
+  display: -webkit-box;
+  margin: 16px 0 7px;
+  overflow: hidden;
+  font-size: 22px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.h-trip-name.small {
+  margin-top: 19px;
+  font-size: 18px;
+}
+.h-date {
+  align-self: flex-start;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #c91e2840;
+  color: var(--color-action-red-deep);
+  font-size: 13px;
+}
+.h-page-link {
+  display: flex;
+  margin-top: auto;
+  padding-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-illust {
+  position: relative;
+  display: flex;
+  height: 194px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--color-surface-warm);
+}
+.h-illust img {
+  width: 185px;
+  height: 185px;
+  object-fit: contain;
+}
+.h-illust .h-illust-knot {
+  position: absolute;
+  top: auto;
+  right: 14px;
+  bottom: 12px;
+  left: auto;
+  width: 27px;
+  height: 20px;
+}
+.h-shortnote {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--color-ink-muted);
+}
+.h-mini-cta {
+  margin-top: auto;
+  min-height: 45px;
+  justify-content: center;
+  font-size: 15px;
+  text-decoration: none;
+}
+.h-empty-illust {
+  display: flex;
+  height: 200px;
+  align-items: center;
+  justify-content: center;
+}
+.h-empty-pouch {
+  position: relative;
+  display: flex;
+  width: 122px;
+  height: 144px;
+  align-items: center;
+  justify-content: center;
+  background: url("/remori/ornaments/omamori-card.svg") center / 100% 100%;
+}
+.h-empty-pouch .h-empty-knot {
+  top: -12px;
+  left: 42px;
+  width: 38px;
+  height: 25px;
+}
+.h-empty-pouch span {
+  font-size: 34px;
+  color: var(--color-action-red-deep);
+}
+.h-empty-pouch.faint {
+  opacity: 0.55;
+}
+.h-empty-pouch.faint span {
+  font-size: 22px;
+  color: var(--color-ink-muted);
+}
+.h-sheet.space {
+  border-style: dashed;
+  background: #fffefce6;
+  box-shadow: 4px 5px 0 #f7f2ea, 5px 6px 0 #e5d9c9;
+}
+.h-pager-controls {
+  display: flex;
+  width: 100%;
+  max-width: 318px;
+  align-items: center;
+  justify-content: space-between;
+}
+.h-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-input-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.h-arrow:disabled {
+  border-color: var(--color-line);
+  opacity: 0.55;
+}
+.h-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.h-dot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.h-dot.owned {
+  background: var(--color-ink-muted);
+}
+.h-dot.active {
+  width: 16px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--color-brand-red);
+}
+.h-slide-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* プロフィール（近日公開） */
+.h-profile {
+  gap: 18px;
+}
+.h-profile-pouch {
+  width: 100%;
+  max-width: 322px;
+  text-align: center;
+}
+/* ホームと地図に共通する、実物の巻・ページへの案内。 */
+.r-book-touch {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+.r-book-touch strong {
+  display: block;
+  padding: 2px 0;
+  font-size: 17px;
+  color: var(--color-action-red-deep);
+}
+.r-book-touch-detail {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.h-place {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+/* 行った場所（プロフィール）：写真のピンの地図と、旅の一覧 */
+.h-atlas {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 12px;
+}
+.h-atlas-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.h-atlas-head h1 {
+  font-size: 22px;
+}
+.h-atlas-head p {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+.trip-map .map-canvas {
+  height: min(52dvh, 380px);
+}
+.trip-pin {
+  display: block;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff0ee;
+  box-shadow: 0 0 0 2px var(--color-action-red-deep), 0 6px 14px #332d2b33;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-soft);
+  animation: pin-in 520ms var(--ease-soft) 1 backwards;
+}
+.trip-pin img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.trip-pin.selected {
+  transform: scale(1.25) translateY(-4px);
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.h-atlas-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--color-ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-paper);
+  animation: card-in var(--motion-enter) var(--ease-soft) 1;
+}
+.h-atlas-card img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.h-atlas-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.h-atlas-card strong {
+  font-size: 16px;
+}
+.h-atlas-card small {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-atlas-note {
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+.h-atlas-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+.h-atlas-list button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+}
+.h-atlas-list button[aria-pressed="true"] {
+  background: #fff7f2;
+}
+.h-atlas-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-action-red-deep);
+}
+.h-atlas-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.h-atlas-date {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+/* 下のタブ */
+.h-tabs {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  width: 100%;
+  max-width: 430px;
+  height: calc(72px + env(safe-area-inset-bottom));
+  padding: 5px 48px calc(11px + env(safe-area-inset-bottom));
+  gap: 20px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-background);
+  transform: translateX(-50%);
+}
+.h-tabs button {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.h-tabs button.selected {
+  color: var(--color-action-red-deep);
+}
+.h-tabs button.selected::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--color-brand-red);
+}
+
+/* ===== 話す：結ぶまでの進み具合 ===== */
+.r-talk-progress {
+  margin: 4px auto 0;
+  width: min(100%, 320px);
+  height: 36px;
+}
+.r-talk-progress svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+.r-talk-progress-goal {
+  stroke: var(--color-line);
+}
+.r-talk-progress[data-stage="loop"] .r-talk-progress-goal,
+.r-talk-progress[data-stage="bound"] .r-talk-progress-goal {
+  opacity: 0;
+}
+.r-talk-progress-threads,
+.r-talk-progress-knot {
+  stroke: var(--color-brand-red);
+  /* 社長 10/17「結ぶときの紐はもう少し太い方がいい」→ 1.3 から倍に */
+  stroke-width: 2.6;
+  transform-origin: 171px 20px;
+}
+.r-talk-progress-threads path {
+  transition: stroke-dashoffset 0.65s var(--ease-soft, ease);
+}
+.r-talk-progress[data-stage="approach"][data-sway="odd"] .r-talk-progress-threads {
+  animation: r-talk-progress-sway-odd 0.8s ease-out;
+}
+.r-talk-progress[data-stage="approach"][data-sway="even"] .r-talk-progress-threads {
+  animation: r-talk-progress-sway-even 0.8s ease-out;
+}
+.r-talk-progress-knot {
+  opacity: 0;
+  transform: scale(1.6);
+  transition: opacity 0.3s ease;
+}
+.r-talk-progress-knot path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s ease;
+}
+.r-talk-progress[data-stage="loop"] .r-talk-progress-knot,
+.r-talk-progress[data-stage="bound"] .r-talk-progress-knot {
+  opacity: 1;
+}
+.r-talk-progress[data-stage="loop"] .r-talk-progress-knot path,
+.r-talk-progress[data-stage="bound"] .r-talk-progress-knot path {
+  stroke-dashoffset: 0;
+}
+.r-talk-progress[data-stage="bound"] .r-talk-progress-knot {
+  transform: scale(1);
+  animation: r-talk-progress-tie 1.5s ease-out both;
+}
+@keyframes r-talk-progress-sway-odd {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-1px); }
+  70% { transform: translateY(0.4px); }
+}
+@keyframes r-talk-progress-sway-even {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-1px); }
+  70% { transform: translateY(0.4px); }
+}
+@keyframes r-talk-progress-tie {
+  0% { transform: scale(1.6); }
+  18% { transform: scale(0.92) rotate(-4deg); }
+  35% { transform: scale(1.05) rotate(2deg); }
+  75% { transform: scale(0.99) rotate(-0.5deg); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-talk-progress *,
+  .r-talk-progress[data-stage] .r-talk-progress-threads,
+  .r-talk-progress[data-stage] .r-talk-progress-knot {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== 話す：写真をさわって選ぶ ===== */
+.r-pick {
+  margin-top: 4px;
+}
+.r-pick .r-caption {
+  text-align: center;
+}
+.r-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.r-pick-cell {
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: var(--color-surface-warm, #f7f2ea);
+  box-shadow: 0 2px 8px rgba(51, 45, 43, 0.12);
+}
+.r-pick-cell img,
+.r-pick-cell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.r-pick-cell:active {
+  border-color: var(--color-brand-red);
+}
+.r-msg-photo-me {
+  max-width: 160px;
+  margin-left: auto;
+}
+
+/* ===== 選ぶ：撮った順の並びを、さわって直す ===== */
+.r-photo-select {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.r-photo-cell[data-selected] {
+  outline: 3px solid var(--color-brand-red);
+  outline-offset: 1px;
+}
+.r-no-time {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 254, 252, 0.92);
+  color: var(--color-ink-muted);
+  font-size: 10px;
+}
+.r-move {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px;
+}
+.r-move button {
+  min-width: 44px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 254, 252, 0.95);
+  color: var(--color-ink);
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(51, 45, 43, 0.18);
+}
+.r-move button:disabled {
+  opacity: 0.35;
+}
+
+/* ===== 紹介（/story）と予約（/reserve）のページ（2026-10-21） ===== */
+/* 本文は16px以上・押せる所は44px以上（デザイン室のUI/UX回答） */
+.r-story-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.r-story-figure {
+  margin: 4px 0;
+}
+.r-story-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.r-story-figure figcaption {
+  margin-top: 6px;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.r-reserve-links a:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 紹介（/story）：体験型の1本のページ（10/21 社長「ドパガキが見てても飽きない、体験型のウェブサイト」）。
+   見た目はデザイン室の絵コンテ（ドライブ03「1021_紹介ページ」01〜05）、秒数は「動きの決まり」。決まりは docs/story-site.md */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.r-journey) {
+    scroll-behavior: smooth;
+  }
+}
+.r-journey {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+  background: var(--color-background);
+  color: var(--color-ink);
+}
+.r-journey :is(section, article)[id] {
+  scroll-margin-top: 66px;
+}
+.r-journey :is(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.r-date {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.r-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  word-break: auto-phrase;
+}
+.r-title.big {
+  font-size: 30px;
+}
+.r-line {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.85;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.r-line.small {
+  color: var(--color-ink-muted);
+  font-size: 16px;
+}
+.r-note {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.r-actions {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.r-cta {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid var(--color-action-red-deep);
+  border-radius: 10px;
+  background: var(--color-action-red-deep);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+.r-cta.ghost {
+  background: var(--color-surface);
+  color: var(--color-action-red-deep);
+}
+.r-pending-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fff1a8;
+  color: var(--color-ink);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.r-press {
+  width: 100%;
+  min-height: 50px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 10px;
+  background: var(--color-surface-warm);
+  font-size: 16px;
+  transition: transform var(--motion-press);
+}
+.r-press:active {
+  transform: translateY(2px);
+}
+.r-pose {
+  align-self: flex-end;
+  width: 120px;
+  height: 120px;
+  margin: -6px 0;
+}
+.r-pose.middle {
+  align-self: center;
+  width: 160px;
+  height: 160px;
+}
+
+/* 出てくる動き（JavaScriptが動いたときだけ隠しておく） */
+.is-live [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.28s var(--ease-soft),
+    transform 0.28s var(--ease-soft);
+}
+.is-live [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* はじまり：写真が積もる（0〜2秒）→ 山が沈み、REMORIとキャッチコピーとロゴ（2〜3秒） */
+.r-hook {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 22px 16px;
+  overflow: hidden;
+  text-align: center;
+}
+.r-hook-pile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: hook-sink 0.9s var(--ease-soft) 2s forwards;
+}
+.r-hook-pile img {
+  position: absolute;
+  width: 44%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 6px 14px #332d2b38;
+  transform: translateY(-120svh) rotate(var(--rot));
+  animation: hook-drop 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes hook-drop {
+  to {
+    transform: translateY(0) rotate(var(--rot));
+  }
+}
+@keyframes hook-sink {
+  to {
+    transform: translateY(70%);
+  }
+}
+.r-hook-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10svh;
+}
+.r-hook-body > *,
+.r-hook-down,
+.r-hook-note,
+.r-hook-draft {
+  opacity: 0;
+  animation: hook-in 0.5s var(--ease-soft) forwards;
+}
+@keyframes hook-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.r-hook-tagline {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  animation-delay: 2.4s;
+}
+.r-hook-logo {
+  width: min(270px, 70vw);
+  margin: 0;
+  animation-delay: 2.5s;
+}
+.r-hook-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.r-hook-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  word-break: auto-phrase;
+  animation-delay: 2.7s;
+}
+.r-hook-remori {
+  width: 150px;
+  height: 150px;
+  margin-top: 2px;
+  transform: translateY(60px);
+  animation: hook-rise 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 2.1s forwards;
+}
+@keyframes hook-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.r-hook-down {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 6px 18px 8px;
+  border-radius: 999px;
+  background: #fffefcee;
+  color: var(--color-ink);
+  font-size: 18px;
+  text-decoration: none;
+  animation-delay: 3s;
+}
+.r-hook-down::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  margin-top: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.r-hook-note,
+.r-hook-draft {
+  margin: 6px 0 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fffefcee;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  animation-delay: 3s;
+}
+.r-hook-draft {
+  background: #fff1a8;
+  color: var(--color-ink);
+}
+
+/* ライフチャートの地図 */
+.r-map {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px 22px 32px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* 上の道：いま見ている出来事（日付と名前）と、進み具合（10/22 社長「上のところで今どこら辺のところ見てるって何もわからない」） */
+.r-track {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 430px);
+  height: 62px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-background) 95%, transparent);
+  backdrop-filter: blur(6px);
+  color: inherit;
+  text-decoration: none;
+  translate: -50% -100%;
+  transition: translate 0.25s var(--ease-soft);
+}
+.r-track.is-on {
+  translate: -50% 0;
+}
+.r-track-body {
+  display: grid;
+  flex: 1;
+  gap: 7px;
+  min-width: 0;
+}
+.r-track-now {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.r-track-date {
+  flex: none;
+  color: var(--color-action-red-deep);
+  font-size: 13px;
+}
+.r-track-label {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r-track-count {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.r-track-line {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.r-track-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--color-brand-red);
+}
+.r-track-remori {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  transition: left 0.12s linear;
+}
+
+/* 縦のライフチャート（線は Journey.tsx が引く） */
+.r-timeline {
+  position: relative;
+  padding: 0 0 24px;
+  border-top: 1px solid var(--color-line);
+}
+.r-timeline-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2; /* カードの背景（つらかった出来事の沈んだ色）に隠れないよう、上に描く。線は文字にかからない端だけ */
+  pointer-events: none;
+}
+.r-timeline-solid {
+  fill: none;
+  stroke: var(--color-brand-red);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.r-timeline-dashed {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 7;
+}
+.r-timeline-dot {
+  fill: #fff;
+  stroke: var(--color-brand-red);
+  stroke-width: 2;
+}
+.r-timeline-dot:is(.next, .beyond) {
+  stroke: var(--color-gold);
+}
+.r-timeline-dot.now {
+  fill: var(--color-brand-red);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.r-timeline-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 36px 34px 0;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+.r-moment,
+.r-next,
+.r-beyond-sec {
+  position: relative;
+  z-index: 1;
+}
+.r-moment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 34px 30px;
+}
+.r-moment-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.r-stamp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border: 2.5px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 1.2;
+  transform: rotate(-12deg);
+}
+.r-stamp.big {
+  width: 92px;
+  height: 92px;
+  border-width: 3px;
+  font-size: 24px;
+}
+.is-live .r-moment .r-stamp {
+  opacity: 0;
+  transform: rotate(-12deg) scale(1.9);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s,
+    opacity 0.15s 0.3s;
+}
+.is-live .r-moment.is-in .r-stamp {
+  opacity: 1;
+  transform: rotate(-12deg) scale(1);
+}
+.r-quote {
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 3px solid var(--color-brand-red);
+  border-radius: 0 14px 14px 0;
+  background: var(--color-surface-warm);
+}
+.r-quote p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.r-quote footer {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+}
+
+/* MEMOREAT と REMORI をくらべる */
+.r-compare {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.r-compare-stage {
+  position: relative;
+  display: block;
+  height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+  cursor: ew-resize;
+}
+.r-compare-stage:has(input:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.r-compare-side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.r-compare-side img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+}
+.r-compare-side.left {
+  background: #efe5d6;
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+}
+.r-compare-name {
+  position: absolute;
+  top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffffffd9;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.r-compare-side.left .r-compare-name {
+  left: 8px;
+}
+.r-compare-side.right .r-compare-name {
+  right: 8px;
+}
+.r-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 2px;
+  background: var(--color-gold);
+}
+.r-compare-handle::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 18px;
+  translate: -50% -50%;
+}
+.r-compare-stage input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.r-compare figcaption,
+.r-apps figcaption {
+  color: var(--color-ink-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 指で回す3D */
+.r-turn {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.r-turn-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ecebe6;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.r-turn-stage:active {
+  cursor: grabbing;
+}
+.r-turn-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.r-turn-label {
+  display: grid;
+  gap: 2px;
+  font-size: 16px;
+  text-align: center;
+}
+.r-turn-label input,
+.r-compare input {
+  accent-color: var(--color-gold);
+}
+.r-turn-label input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+.r-turn figcaption {
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 元に戻す */
+.r-rewind {
+  display: grid;
+  gap: 10px;
+}
+.r-rewind-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 180px;
+  border-radius: 14px;
+  background: var(--color-surface-warm);
+}
+.r-rewind-video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64%;
+  height: 124px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #e6e2db;
+}
+.r-rewind-play {
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 19px solid var(--color-ink);
+  opacity: 0.75;
+}
+.r-rewind-bar {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+}
+.r-rewind-bar span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+.r-rewind-arrows {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  translate: -50% 0;
+}
+.r-rewind-arrows i {
+  width: 11px;
+  height: 11px;
+  border-bottom: 3px solid var(--color-gold);
+  border-left: 3px solid var(--color-gold);
+  opacity: 0;
+  transform: rotate(45deg);
+}
+/* 巻き戻したあとの形は、動きがなくても残る（動きを減らす設定の人にも最後の形） */
+.is-back .r-rewind-bar span {
+  width: 6%;
+  animation: rewind-bar 0.6s var(--ease-soft);
+}
+.is-back .r-rewind-video {
+  border-color: var(--color-gold);
+  animation: rewind-frame 0.6s;
+}
+.is-back .r-rewind-arrows i {
+  animation: rewind-arrow 0.6s;
+}
+.is-back .r-rewind-arrows i:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.is-back .r-rewind-arrows i:nth-child(3) {
+  animation-delay: 0.2s;
+}
+@keyframes rewind-bar {
+  from {
+    width: 75%;
+  }
+}
+@keyframes rewind-frame {
+  from {
+    border-color: transparent;
+  }
+}
+@keyframes rewind-arrow {
+  40% {
+    opacity: 1;
+  }
+}
+
+/* アプリの画面を横にめくる */
+.r-apps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.r-apps-list {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.r-apps-list li {
+  flex: 0 0 62%;
+  scroll-snap-align: center;
+}
+.r-apps-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 540 / 1173;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+.r-apps-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.r-apps-dots span {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 50%;
+}
+.r-apps-dots .on {
+  background: var(--color-gold);
+}
+
+/* いま、ここ。（ピンが落ちて、1回だけ弾む） */
+.r-now-pin {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 46px;
+  margin: -2px 0 -6px 2px;
+}
+.r-now-pin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--color-brand-red);
+  transform: rotate(-45deg);
+}
+.r-now-pin::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+.is-live .r-moment.now .r-now-pin {
+  opacity: 0;
+}
+.is-live .r-moment.now.is-in .r-now-pin {
+  animation: pin-drop 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.2s forwards;
+}
+@keyframes pin-drop {
+  0% {
+    opacity: 1;
+    transform: translateY(-80px);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.r-moment.now .r-title {
+  font-size: 32px;
+}
+
+/* これから・その先 */
+.r-next {
+  display: grid;
+  gap: 12px;
+  padding: 0 34px 20px;
+}
+.r-next .r-timeline-title {
+  padding: 30px 0 4px;
+}
+.r-next-card {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line); /* 点線の金色は「さわれる」の枠だけに使う */
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.r-next-label {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+/* おわり（予約のページへのボタンは、ここに1つだけ） */
+.r-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 52px 22px 40px;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+}
+.r-end-knot {
+  width: 84px;
+  height: auto;
+}
+.r-end-pose {
+  align-self: center;
+  width: 130px;
+  height: 130px;
+  margin: 0;
+}
+.r-end .r-cta {
+  flex: none;
+  width: 100%;
+}
+.r-end-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+  margin: 0;
+  font-size: 14px;
+}
+.r-end-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+}
+
+/* 下書きのあいだだけ：確認待ちと出典 */
+.r-draft {
+  color: #a39a92;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.r-draft summary {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  cursor: pointer;
+}
+.r-draft ul {
+  margin: 0 0 6px;
+  padding-left: 1.2em;
+}
+.r-draft p {
+  margin: 0;
+}
+
+/* REMORIのあいさつ（10/21 深夜 社長「REMORI側の視点…こうやって僕がつくられてきているんだ」） */
+.r-hello {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px 10px;
+  align-items: start;
+  padding: 36px 22px 28px;
+  border-top: 1px solid var(--color-line);
+}
+.r-hello-pose {
+  width: 96px;
+  height: 96px;
+  margin-top: 6px;
+}
+.r-hello-bubble {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--color-surface-warm);
+}
+.r-hello-bubble::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: -9px;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 10px solid var(--color-surface-warm);
+}
+.r-hello-bubble .r-title {
+  font-size: 20px;
+}
+.r-hello-key {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+
+/* さわれる所：金色の点線の枠と「さわれる」の札。枠のない所はさわれない（10/21 深夜 社長「どこが触れて、どこが触れないのかがわからない」） */
+.r-touch {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 16px 12px 12px;
+  border: 2px dashed var(--color-gold);
+  border-radius: 16px;
+  background: #fffaf0;
+}
+.r-touch-badge {
+  position: relative;
+  justify-self: start;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  max-width: 100%; /* 狭い画面では折り返し、下の中身を押し下げる（重ならない） */
+  margin-top: -30px; /* 枠の上の線にのせる */
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: #3a2a12; /* 金色の上で約5.7:1（白は約2.4:1で足りない・10/22 Codexの最後の確認⑧） */
+  font-size: 16px;
+  line-height: 1.4;
+}
+.r-touch-badge .r-touch-icon,
+.r-touch-badge .r-touch-icon::after {
+  border-color: currentColor;
+}
+.r-touch-badge .r-touch-icon {
+  background: currentColor;
+}
+.r-touch-badge.static {
+  margin-top: 0;
+}
+.r-touch-hint {
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #ffffff99;
+}
+.r-touch-icon {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+.r-touch-icon::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r-touch-icon::after {
+    animation: touch-ping 1.6s ease-out infinite;
+  }
+}
+@keyframes touch-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.r-touch .r-press {
+  border-width: 2px;
+  background: var(--color-surface);
+  font-size: 17px;
+}
+
+/* ライフチャート：横にスワイプする。名前は押せる札 */
+.r-life-legend {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-life {
+  position: relative;
+  margin: 0 -12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.r-life-inner {
+  position: relative;
+  padding: 8px 0 4px;
+}
+.r-life-chart {
+  display: block;
+  overflow: visible;
+}
+.r-life-base {
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.r-life-past {
+  fill: none;
+  stroke: var(--color-brand-red);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.r-life-next {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 6;
+}
+.r-life-dot {
+  fill: #fff;
+  stroke: var(--color-brand-red);
+  stroke-width: 2.5;
+}
+.r-life-dot.down {
+  fill: var(--color-ink-muted);
+  stroke: var(--color-ink-muted);
+}
+.r-life-dot:is(.next, .beyond) {
+  stroke: var(--color-gold);
+}
+.r-life-dot.now {
+  fill: var(--color-brand-red);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.r-life-arrow {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.r-life-remori {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+.r-life-labels {
+  display: flex;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.r-life-labels li {
+  flex: none;
+  padding: 0 3px;
+  scroll-snap-align: center;
+}
+.r-life-labels a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 76px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.r-life-labels a:active {
+  background: var(--color-surface-warm);
+}
+.r-life-date {
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-life-label {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.r-life-labels .now a {
+  border-color: var(--color-brand-red);
+  background: var(--color-action-red-soft);
+  color: var(--color-action-red-deep);
+}
+.r-life-labels :is(.next, .beyond) a {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+}
+
+/* つらかった出来事は、少し沈んだ色で（10/21 深夜 社長「もっと苦悩を見せてほしい」） */
+.r-moment.down {
+  background: linear-gradient(180deg, transparent, #f4efe8 24px, #f4efe8 calc(100% - 24px), transparent);
+}
+.r-quote footer .r-pending-tag {
+  margin-left: 8px;
+}
+.r-quote.from-ai footer::before,
+.r-quote.from-memo footer::before,
+.r-quote.from-meeting footer::before {
+  content: "";
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: 1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+.r-quote.from-memo {
+  border-left-color: var(--color-ink-muted);
+}
+
+/* 声をかけたお店：押すと ○ と × が出る */
+.r-shops {
+  display: grid;
+  gap: 12px;
+}
+.r-shops-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-shops-grid li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--color-line);
+  border-radius: 8px 8px 4px 4px;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) top / 100% 22% no-repeat,
+    var(--color-surface);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.r-shop-mark {
+  font-size: 22px;
+  line-height: 1;
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.r-shops-grid li.no .r-shop-mark {
+  color: var(--color-ink-muted);
+}
+.r-shops-grid li.yes .r-shop-mark {
+  color: var(--color-brand-red);
+  font-weight: 700;
+}
+.r-shops-grid li.yes {
+  border-color: var(--color-brand-red);
+}
+.r-shops-result {
+  margin: 0;
+  color: var(--color-action-red-deep);
+  font-size: 20px;
+  text-align: center;
+  transition: opacity 0.3s 0.6s;
+}
+.is-live .r-shops:not(.is-open) .r-shop-mark {
+  opacity: 0;
+  transform: scale(1.8);
+}
+.is-live .r-shops:not(.is-open) .r-shops-grid li {
+  border-color: var(--color-line);
+}
+.is-live .r-shops:not(.is-open) .r-shops-result {
+  opacity: 0;
+  transition: none;
+}
+
+/* 「最終」と名前のついた3Dを横にめくる */
+.r-versions {
+  display: grid;
+  gap: 6px;
+}
+.r-versions-list {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.r-versions-list li {
+  position: relative;
+  flex: 0 0 78%;
+  scroll-snap-align: center;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+.r-versions-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.r-versions-name {
+  margin: 0;
+  padding: 8px 12px 10px;
+  font-size: 16px;
+}
+.r-versions-name span {
+  margin-right: 6px;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-versions-stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border: 2.5px solid var(--color-ink-muted);
+  border-radius: 6px;
+  background: #fffefccc;
+  color: var(--color-ink-muted);
+  font-size: 15px;
+  transform: rotate(8deg);
+}
+.r-versions-stamp.done {
+  border-color: var(--color-brand-red);
+  color: var(--color-action-red-deep);
+  font-size: 20px;
+}
+/* 3Dの版：細かい形はぼかす（10/22 社長「軽く、ちょっとぼかしを入れて」） */
+.r-versions.is-blurred .r-versions-list img {
+  filter: blur(3px);
+  transform: scale(1.04);
+}
+.r-versions-note {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  text-align: center;
+}
+/* スマホに届いたメッセージ（通知の形） */
+.r-message {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #ffffffeb;
+  box-shadow: 0 8px 24px #332d2b24;
+}
+.r-message-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f9c06b, #e2457a 55%, #7b4bd1);
+}
+.r-message-body {
+  display: grid;
+  gap: 2px;
+}
+.r-message-from {
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-message-text {
+  font-size: 17px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .r-message[data-reveal] {
+    transform: translateY(-16px) scale(0.96);
+  }
+  .is-live .r-message[data-reveal].is-in {
+    transition:
+      opacity 0.4s,
+      transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+/* 作り手の返事（右にふきだし） */
+.r-message-reply {
+  justify-self: end;
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--color-action-red-deep);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+}
+/* おわり：下を指すREMORIが、予約のボタンを指す（10/22 社長） */
+.r-end-point {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding-top: 78px;
+}
+.r-end-point-pose {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 104px;
+  height: 104px;
+}
+.r-end-point .r-cta {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 300px);
+}
+.r-versions-count {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 指で回す3D：はじめは「指でなぞって回す」を重ねて出す */
+.r-turn-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #332d2bcc;
+  color: #fff;
+  font-size: 15px;
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r-turn-hint {
+    animation: turn-nudge 1.4s ease-in-out infinite;
+  }
+}
+@keyframes turn-nudge {
+  25% {
+    translate: calc(-50% - 8px) 0;
+  }
+  75% {
+    translate: calc(-50% + 8px) 0;
+  }
+}
+.r-end-sns {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff1a8;
+  font-size: 14px;
+}
+
+
+/* ライフチャートの全体図と時代の区切り（10/22 社長「もっとなんか全体像が見えるようにしたい」）。
+   全体図を押す（なぞる）と、下の線がその場所へ動く。いま見ている所は金色の枠 */
+.r-life-wrap {
+  display: grid;
+  gap: 10px;
+}
+.r-life-mini-box {
+  display: grid;
+  gap: 4px;
+}
+.r-life-mini-title {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-life-mini:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.r-life-mini {
+  position: relative;
+  height: 66px;
+  overflow: hidden;
+  border: 1.5px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-surface);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.r-life-mini svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.r-life-band.b0 {
+  fill: #f5ecdc;
+}
+.r-life-band.b1 {
+  fill: #fffdf9;
+}
+.r-life-mini .r-life-past,
+.r-life-mini .r-life-next {
+  stroke-width: 2.5;
+}
+.r-life-mini-dot {
+  stroke: var(--color-brand-red);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.r-life-mini-dot.now {
+  stroke-width: 12;
+}
+.r-life-mini-dot:is(.next, .beyond) {
+  stroke: var(--color-gold);
+}
+.r-life-mini-view {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border: 2.5px solid var(--color-gold);
+  border-radius: 8px;
+  background: #c5a26424;
+  pointer-events: none;
+}
+.r-life-mini-eras {
+  display: flex;
+  margin-top: -2px;
+  container-type: inline-size;
+}
+/* 狭いスマホ（全体図が280pxより狭い）では、時代の名前を少し小さく */
+@container (max-width: 280px) {
+  .r-life-mini-eras .r-life-mini-era {
+    padding: 3px 0;
+    font-size: 10.5px;
+    letter-spacing: -0.02em;
+  }
+}
+.r-life-mini-era {
+  overflow: hidden;
+  padding: 3px 2px;
+  border-radius: 0 0 6px 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.r-life-mini-era.b0 {
+  background: #f5ecdc;
+}
+.r-life-mini-era.b1 {
+  background: #fffdf9;
+}
+.r-life-era {
+  position: absolute;
+  top: 12px;
+  color: var(--color-ink-muted);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* MEMOREATの5つの姿：押すたびに、つぎの姿へ */
+.r-evolve {
+  display: grid;
+  gap: 10px;
+}
+.r-evolve-list {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-evolve-list li {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.r-evolve-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 52%, #fff 0, #fff 34%, #f3e9d6 72%);
+}
+.r-evolve-photo img {
+  width: 228px;
+  height: 228px;
+  object-fit: contain;
+}
+.r-evolve-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.r-evolve-name span {
+  margin-left: 8px;
+  color: var(--color-ink-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.r-evolve-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.is-live .r-evolve-list li:not(.on) {
+  display: none;
+}
+.is-live .r-evolve-text {
+  min-height: 3.4em; /* 文の長さで、押すボタンの位置が動かないように */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .r-evolve-list li.on img {
+    animation: evolve-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .is-live .r-evolve-list li.on .r-evolve-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #fff 0, #fff0 62%);
+    opacity: 0;
+    animation: evolve-flash 0.55s ease-out;
+    pointer-events: none;
+  }
+}
+@keyframes evolve-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+    filter: brightness(2.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.07);
+    filter: brightness(1.2);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes evolve-flash {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.r-evolve-pips {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0;
+}
+.r-evolve-pips span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-line);
+}
+.r-evolve-pips span.done {
+  background: var(--color-gold);
+}
+.r-evolve-pips span.now {
+  width: 16px;
+  height: 16px;
+  background: var(--color-brand-red);
+}
+
+/* やめた理由：押すと1枚ずつめくれる */
+.r-reasons {
+  display: grid;
+  gap: 10px;
+}
+.r-reasons-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-reasons-list li {
+  overflow: hidden;
+  border: 1.5px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  transition: border-color 0.2s;
+}
+.r-reasons-list li.is-open {
+  border-color: var(--color-brand-red);
+}
+.r-reason {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  text-align: left;
+}
+.r-reason-no {
+  color: var(--color-action-red-deep);
+  font-weight: 700;
+}
+.r-reason-q {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+.is-open .r-reason-q {
+  background: var(--color-ink-muted);
+}
+.r-reason-back {
+  padding: 0 14px 14px;
+}
+.r-reason-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.r-reason-text {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.r-reasons-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #a39a92;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.is-live .r-reasons-list li:not(.is-open) .r-reason-back {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .r-reasons-list li.is-open .r-reason-back {
+    transform-origin: top;
+    animation: reason-flip 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+}
+@keyframes reason-flip {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-75deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 変えなかったもの・変えたもの */
+.r-change {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+.r-change-head {
+  display: block;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.r-change-keep {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 6px;
+  color: var(--color-action-red-deep);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.r-change-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.r-change-rows > div {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+}
+.r-change-rows dt {
+  font-size: 16px;
+  font-weight: 700;
+}
+.r-change-rows dd {
+  display: grid;
+  grid-template-columns: 6.6em 1fr;
+  gap: 6px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.r-change-rows dd span {
+  padding-top: 2px;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-change-rows dd.before {
+  color: var(--color-ink-muted);
+}
+.r-change-rows dd.after span::before {
+  content: "→ ";
+}
+
+/* その先：ゴールではなく、まだ途中。押すたびに、まん中の「旅」のまわりに広い世界が見えてくる（10/22 社長） */
+.r-beyond-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 44px 34px 20px;
+}
+/* その先のつながりの図（10/22 社長「全部短い線でつなげて欲しい。オブシディアンみたいな感じで」）。押すたびに広がる */
+.r-beyond {
+  display: grid;
+  gap: 12px;
+  container-type: inline-size;
+}
+.r-graph-stage {
+  position: relative;
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 50%, #fffdf8 0, #fbf3e3 60%, #f1e4cb 100%);
+}
+.r-graph-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.r-graph-edge {
+  stroke: #c5a264;
+  stroke-width: 1.2;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.r-graph-edge.l2 {
+  stroke: #d8c39a;
+  stroke-width: 1;
+}
+.r-graph-node {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.35s,
+    scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.r-graph-node.n1 {
+  padding: 3px 9px;
+  border: 1.5px solid #c5a264;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.r-graph-node.n2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.r-graph-node.n2 i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5a264;
+}
+.r-graph-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 28%;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-brand-red);
+  border-radius: 50%;
+  background: #fff;
+  translate: -50% -50%;
+  scale: 1.6;
+  transition: scale 0.5s var(--ease-soft);
+}
+.r-graph-center img {
+  width: 62%;
+  height: auto;
+}
+.r-graph-center strong {
+  color: var(--color-action-red-deep);
+  font-size: 15px;
+  line-height: 1.2;
+}
+.r-graph.lv-1 .r-graph-center,
+.r-graph.lv-2 .r-graph-center,
+.r-journey:not(.is-live) .r-graph-center {
+  scale: 1;
+}
+.r-graph.lv-1 :is(.r-graph-edge.l1, .r-graph-node.n1),
+.r-graph.lv-2 :is(.r-graph-edge, .r-graph-node),
+.r-journey:not(.is-live) .r-graph :is(.r-graph-edge, .r-graph-node) {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r-graph.lv-2 .r-graph-node.n2 {
+    animation: graph-float 4s ease-in-out infinite;
+  }
+  .r-graph.lv-2 .r-graph-node.n2:nth-child(odd) {
+    animation-delay: -2s;
+  }
+}
+/* 狭いスマホ（図の幅が280pxより狭い）では、名前の字を小さくして重ならないように */
+@container (max-width: 280px) {
+  .r-graph-stage {
+    aspect-ratio: 1 / 1.5;
+  }
+  .r-graph-node.n1 {
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+  .r-graph-node.n2 {
+    font-size: 10px;
+  }
+  .r-graph-center strong {
+    font-size: 13px;
+  }
+}
+@keyframes graph-float {
+  50% {
+    translate: -50% calc(-50% - 2px);
+  }
+}
+.r-beyond-after {
+  display: grid;
+  gap: 2px;
+}
+.r-beyond-after p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.is-live .r-beyond:not(.lv-2) .r-beyond-after {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .r-beyond.lv-2 .r-beyond-after {
+    animation: beyond-in 0.5s 0.3s both;
+  }
+}
+@keyframes beyond-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* JavaScriptが動かないとき：押す仕掛けは、押したあとの形をそのまま見せる（押すボタンと点は出さない） */
+.r-journey:not(.is-live) :is(.r-evolve-pips, .r-evolve .r-press, .r-beyond .r-press, .r-reason-q) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-graph-center,
+  .r-graph-edge,
+  .r-graph-node,
+  .r-reason-q {
+    transition: none;
+  }
+}
+
+/* 読み上げだけに渡す言葉 */
+.r-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* 上の道：押すと地図へ戻ることが分かるように */
+.r-track-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-right: 14px;
+  padding: 3px 9px 3px 6px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: #fff;
+  font-size: 13px;
+}
+/* JavaScriptが動かないとき：くらべる絵は2つを並べて全部見せる。めくる位置の数字や点は出さない */
+.r-journey:not(.is-live) .r-compare-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.r-journey:not(.is-live) .r-compare-side {
+  position: relative;
+  clip-path: none;
+  padding: 0;
+}
+.r-journey:not(.is-live) .r-compare-side.left {
+  order: -1;
+}
+.r-journey:not(.is-live) .r-compare-side img {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+}
+.r-journey:not(.is-live) :is(.r-compare-handle, .r-compare-stage input, .r-versions-count, .r-apps-dots) {
+  display: none;
+}
+
+/* 動きを減らす設定の人には、最後の形だけを見せる */
+@media (prefers-reduced-motion: reduce) {
+  .r-hook-pile {
+    transform: translateY(70%);
+    animation: none;
+  }
+  .r-hook-pile img {
+    transform: rotate(var(--rot));
+    animation: none;
+  }
+  .r-hook-body > *,
+  .r-hook-down,
+  .r-hook-note,
+  .r-hook-draft,
+  .r-hook-remori {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .is-live [data-reveal],
+  .is-live .r-moment .r-stamp {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .is-live .r-moment .r-stamp {
+    transform: rotate(-12deg);
+  }
+  .is-live .r-moment.now .r-now-pin {
+    opacity: 1;
+    animation: none;
+  }
+  .r-track,
+  .r-track-remori {
+    transition: none;
+  }
+}
+
+.r-reserve-status {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1.5px solid #c5a264;
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+.r-reserve-status .r-heading {
+  margin: 0;
+  font-size: 20px;
+}
+.r-reserve-status-label {
+  margin: 0;
+  color: var(--color-action-red-deep);
+  font-size: 13px;
+}
+.r-reserve-steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-reserve-steps li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.r-reserve-steps img {
+  width: 110px;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+.r-reserve-step-word {
+  margin: 0 0 2px;
+  color: var(--color-action-red-deep);
+  font-size: 15px;
+}
+.r-reserve-closed {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7f2ea;
+  font-size: 15px;
+  text-align: center;
+}
+.r-reserve-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+}
+.r-reserve-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* 予約ページ：価格のカード・話す→動画になる→自分がわかる・6ページだから選ぶ（10/22 社長「値段とかの抵抗をなるべく減らせるようなウェブサイト作り」） */
+.r-price-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  border: 1.5px solid #c5a264;
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+.r-price-name {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.r-price-main {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.r-price-main .latin {
+  font-size: 38px;
+  letter-spacing: 0.01em;
+}
+.r-price-main small {
+  margin-left: 4px;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.r-price-first {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbf3e3;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.r-price-first strong {
+  margin: 0 2px 0 6px;
+  color: var(--color-action-red-deep);
+  font-size: 20px;
+}
+.r-price-first strong .latin {
+  font-size: 24px;
+}
+.r-price-points {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.r-price-points li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.r-price-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 2px;
+  width: 11px;
+  height: 6px;
+  border-bottom: 2px solid var(--color-brand-red);
+  border-left: 2px solid var(--color-brand-red);
+  transform: rotate(-45deg);
+}
+.r-reserve-flow {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-reserve-flow li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+.r-reserve-flow-no {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-action-red-deep);
+  color: #fff;
+  font-size: 18px;
+}
+.r-reserve-six {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f7f2ea;
+}
+.r-reserve-six .r-heading {
+  margin: 0;
+}
+.r-reserve-promise {
+  font-size: 16px;
+}
+/* 迷っている人へ：紹介ページへの大きな入口（10/22 社長「まず悩んでる人がいたらこれだけを見てください、みたいな感じで強調」） */
+.r-story-callout {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 16px 12px;
+  border: 2px solid var(--color-action-red-deep);
+  border-radius: 18px;
+  background: #fff6f3;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 6px 16px #c8102e1a;
+}
+.r-story-callout:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.r-story-callout:active {
+  transform: translateY(1px);
+}
+.r-story-callout img {
+  width: 96px;
+  height: 96px;
+}
+.r-story-callout-body {
+  display: grid;
+  gap: 4px;
+}
+.r-story-callout-kicker {
+  color: var(--color-action-red-deep);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.r-story-callout-title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.r-story-callout-text {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.r-story-callout-go {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--color-action-red-deep);
+  color: #fff;
+  font-size: 16px;
+}
+.r-reserve-policy {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.r-reserve-policy li + li {
+  margin-top: 4px;
+}
+.r-reserve-draft {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #fff1a8;
+  font-size: 14px;
+}
+
+
+/* 公式SNSのアイコン（10/23 社長「それぞれアイコンとかタップしたら、このリンク飛べるように」） */
+.r-sns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.r-sns-label {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+.r-sns-list {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-sns-list a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 56px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 11px;
+  text-decoration: none;
+}
+.r-sns-list a:hover {
+  border-color: var(--color-gold);
+}
+.r-sns-list a:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 遍歴：年を分かりやすく（10/23 社長「もう少し2025年とか分かりやすくしてほしい」） */
+.r-date-year {
+  margin-right: 2px;
+  color: var(--color-action-red-deep);
+  font: 800 19px var(--font-latin), sans-serif;
+  letter-spacing: 0.02em;
+}
+.r-year-mark {
+  align-self: center;
+  margin: 28px 0 4px;
+  color: var(--color-action-red-deep);
+  font: 800 46px/1 var(--font-latin), sans-serif;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.r-year-mark span {
+  margin-left: 4px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+/* 遍歴：売れ残った約50体を大きく（10/23 社長「もう少し強調して」） */
+.r-big {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  margin: 6px 0 2px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 16px;
+  background: #fffaf0;
+}
+.r-big-photo {
+  grid-row: 1 / span 2;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.r-big-value {
+  color: var(--color-action-red-deep);
+  font: 800 38px/1.1 var(--font-latin), sans-serif;
+}
+.r-big-text {
+  font-size: 15px;
+  color: var(--color-ink);
+}

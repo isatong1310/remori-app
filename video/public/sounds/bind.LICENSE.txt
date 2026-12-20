@@ -1,0 +1,20 @@
+bind.wav — アプリと共通の結ぶ音
+
+CC0 1.0。商用利用・編集・製品への同梱可。クレジット表示不要。
+mobile/assets/sounds/bind.wav と同じファイル。絹の布の生成Foley + 実録ハンドチャイム。
+原本の実録／生成を混同しない。従来の正弦波合成音は使用していない。
+
+同梱SHA256: f6d8d5c6a50bb4b3a874bf5d3a67d7195006aba38cda5aedea55b205d9f6bfa6
+
+原本: https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C4_r01_main.wav
+利用条件: https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE
+原本SHA256: 89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c
+制作方法: アコースティック楽器の実録（Versilian Studios）
+
+原本: https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/whoosh-3.mp3
+利用条件: https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE
+原本SHA256: 03f289c8ab79a2e7303be97c96a0a8ab711986979a56c8a62756fc35ac74ea83
+制作方法: 生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）
+
+再生成: mobile/assets/sounds/generate.mjs。原本URL・加工は同ディレクトリのSOURCES.md参照。
+旧形式の結びで等速再生。現行ロゴエンディングには効果音を追加しない。

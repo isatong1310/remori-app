@@ -1,0 +1,644 @@
+[
+  {
+    "name": "page",
+    "file": "page.wav",
+    "take": 0,
+    "label": "本の目次をめくる",
+    "material": "厚手の紙が一枚めくれるFoley",
+    "durationMs": 640,
+    "bytes": 56492,
+    "peakDbFS": -18,
+    "rmsDbFS": -41.6,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "7076030ca765032d6e8b5e1d755abfa3da00ac25e976d13a6696956b0bc57e32",
+    "sources": [
+      {
+        "sourceId": "page-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/paper-1.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "821810d91ae6f154309e02dfda2fac9c9899aa7b64005efd8b027ce49dc7773d",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "page",
+    "file": "page-alt.wav",
+    "take": 1,
+    "label": "本の目次をめくる",
+    "material": "厚手の紙が一枚めくれるFoley",
+    "durationMs": 640,
+    "bytes": 56492,
+    "peakDbFS": -18,
+    "rmsDbFS": -40.19,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "dc4ce510bdba73ae3b11ffa63198c8c8c7df81e2316c054d247d80924b942c1a",
+    "sources": [
+      {
+        "sourceId": "page-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/paper-2.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "7d34c0b1db8a1e6475b7d57e9d12199293d373b668317502081d66536ac3b195",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "touch",
+    "file": "touch.wav",
+    "take": 0,
+    "label": "REMORIにさわる",
+    "material": "オークの机を指でそっとたたくFoley",
+    "durationMs": 240,
+    "bytes": 21212,
+    "peakDbFS": -18,
+    "rmsDbFS": -40.36,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "ef047d32033a8d6fbd42bc405038272f0b2bde88ef86e9f54dc9efce36bdea36",
+    "sources": [
+      {
+        "sourceId": "touch-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/tap-1.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "2984ab6fbd32a348569630d248d547c7c8c95b8f5eb6cceabbca449548c03d48",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 7.03
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "touch",
+    "file": "touch-alt.wav",
+    "take": 1,
+    "label": "REMORIにさわる",
+    "material": "オークの机を指でそっとたたくFoley",
+    "durationMs": 240,
+    "bytes": 21212,
+    "peakDbFS": -18,
+    "rmsDbFS": -40.61,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "564a011d86d25ab5f7e68bfcd58250757492fc14c0542293cb4d798191307db3",
+    "sources": [
+      {
+        "sourceId": "touch-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/tap-2.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "31093aef8b976864af4ffde5eb2447221baf1f16c299e7320a97d4afa619097f",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 7.03
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "scan",
+    "file": "scan.wav",
+    "take": 0,
+    "label": "読み取り成功",
+    "material": "ハンドチャイムを一度鳴らした短い余韻",
+    "durationMs": 680,
+    "bytes": 60020,
+    "peakDbFS": -24.22,
+    "rmsDbFS": -33,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "57cea5cdb06b5bc0506a6f22bd27d4fa9248ca0840aec302a1f23ded84c8df8f",
+    "sources": [
+      {
+        "sourceId": "scan-0",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C5_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "836f13d448c9d6d685da634368615c2f7c03b6fb5b99ac93627e1fbb40368e58",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "scan",
+    "file": "scan-alt.wav",
+    "take": 1,
+    "label": "読み取り成功",
+    "material": "ハンドチャイムを一度鳴らした短い余韻",
+    "durationMs": 680,
+    "bytes": 60020,
+    "peakDbFS": -20,
+    "rmsDbFS": -39.78,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "6cc8ce7e60ca29fe9cec8adf573a591228fb41f1c4efe172fb70dccfb69d487d",
+    "sources": [
+      {
+        "sourceId": "scan-1",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_D5_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "d3c2f3b6bd954993f6a45db8860c4a37d0c3468770d775c743bd10842191e486",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "insight",
+    "file": "insight.wav",
+    "take": 0,
+    "label": "新しい気づきが届く",
+    "material": "高めのハンドチャイムの小さな余韻",
+    "durationMs": 720,
+    "bytes": 63548,
+    "peakDbFS": -24.28,
+    "rmsDbFS": -35,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "f30713ecc56cedcae2a88504c7dbbc994cabc54806b51b0f7d44e8f3106c44df",
+    "sources": [
+      {
+        "sourceId": "insight-0",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E5_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "2da4e4cbad54362ab0363f5cd54f447cbf86ae7f7130ad0a38fc9e98a8e9fe37",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "insight",
+    "file": "insight-alt.wav",
+    "take": 1,
+    "label": "新しい気づきが届く",
+    "material": "高めのハンドチャイムの小さな余韻",
+    "durationMs": 720,
+    "bytes": 63548,
+    "peakDbFS": -26.37,
+    "rmsDbFS": -35,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "1491d9172dbcaecd65c425037496b5312d7d3a4819469f071629af1a422a6f17",
+    "sources": [
+      {
+        "sourceId": "insight-1",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_F%235_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "7bf55316322d46c635be1b1180e0bc8a4988b26e4ebc5cff2d326ecd46b82302",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "bind",
+    "file": "bind.wav",
+    "take": 0,
+    "label": "旅が本のページに結ばれた瞬間",
+    "material": "絹の布が流れるFoleyと、ハンドチャイムの余韻",
+    "durationMs": 1000,
+    "bytes": 88244,
+    "peakDbFS": -22.82,
+    "rmsDbFS": -33,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "f6d8d5c6a50bb4b3a874bf5d3a67d7195006aba38cda5aedea55b205d9f6bfa6",
+    "sources": [
+      {
+        "sourceId": "bind-0",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C4_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      },
+      {
+        "sourceId": "bind-cloth-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/whoosh-3.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "03f289c8ab79a2e7303be97c96a0a8ab711986979a56c8a62756fc35ac74ea83",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "bind",
+    "file": "bind-alt.wav",
+    "take": 1,
+    "label": "旅が本のページに結ばれた瞬間",
+    "material": "絹の布が流れるFoleyと、ハンドチャイムの余韻",
+    "durationMs": 1000,
+    "bytes": 88244,
+    "peakDbFS": -19,
+    "rmsDbFS": -35.45,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "1613c1ce78ae6c5f656f94ce6cb2c28670b8b8e6a4494a25b2356cd662b4a437",
+    "sources": [
+      {
+        "sourceId": "bind-1",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_A4_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "43604b3b049f3d7c60c6e5c8601d7027045ded1f124debcd65c2ccef723daaa1",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      },
+      {
+        "sourceId": "bind-cloth-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/whoosh-4.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "451f2ba5b86ad634b03128558789f451b90a9f9124c51595bd72cdc86addcea4",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "send",
+    "file": "send.wav",
+    "take": 0,
+    "label": "写真・動画や言葉を送る",
+    "material": "一枚のカードを前へ配るFoley",
+    "durationMs": 440,
+    "bytes": 38852,
+    "peakDbFS": -17,
+    "rmsDbFS": -42.68,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "62e5fe8124a5eff76d4040d7936e86a19a4385c977f1cf591ce7626ddc8d2041",
+    "sources": [
+      {
+        "sourceId": "send-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/deal-1.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "0c9359366453fa855b9e1aef9dc5e78f1d01d89820c5f54965b90059b3126041",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "send",
+    "file": "send-alt.wav",
+    "take": 1,
+    "label": "写真・動画や言葉を送る",
+    "material": "一枚のカードを前へ配るFoley",
+    "durationMs": 440,
+    "bytes": 38852,
+    "peakDbFS": -17,
+    "rmsDbFS": -40.55,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "c3f0319b5e9bad4a0be5ae40e2f2cc48b0f2a1cc179a7dcce02b11cc9c707c65",
+    "sources": [
+      {
+        "sourceId": "send-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/deal-2.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "760a87822d9bacf62c287d6f54904dd010021b57ba6915e811af6acb9ac7fb51",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "reply",
+    "file": "reply.wav",
+    "take": 0,
+    "label": "返事の冒頭が届く",
+    "material": "木の机に指先が触れる小さなFoley",
+    "durationMs": 240,
+    "bytes": 21212,
+    "peakDbFS": -20,
+    "rmsDbFS": -41.05,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "ddfa3cd334e07e517854e91439fbc9cea5b731114870a4513f24792bc5c728e5",
+    "sources": [
+      {
+        "sourceId": "reply-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/tap-3.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "9fa82f5d7d51cbcdfb1594027af6c49a81ca0e1960fa06e8c76e0a937c27d4a2",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 2.02
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "reply",
+    "file": "reply-alt.wav",
+    "take": 1,
+    "label": "返事の冒頭が届く",
+    "material": "木の机に指先が触れる小さなFoley",
+    "durationMs": 240,
+    "bytes": 21212,
+    "peakDbFS": -20,
+    "rmsDbFS": -42.17,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "641d3c57c64fe879dbf7dfd6cff5ea40415b4f16e5862bf56f630dc782072eee",
+    "sources": [
+      {
+        "sourceId": "reply-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/foley/tap-4.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "792227c2808cf4261ada55599f677bb5289dde7d7b7cfe9d5662ee2bf8b8b7d6",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 12.04
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "select",
+    "file": "select.wav",
+    "take": 0,
+    "label": "写真や答えを選ぶ",
+    "material": "弱くたたいたウッドブロックの短い接点",
+    "durationMs": 140,
+    "bytes": 12392,
+    "peakDbFS": -22,
+    "rmsDbFS": -39.48,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "e73670b14ebefaa118308f6bbbca5127adf4ed32f7cd94ecb0fda6c958cfb5a2",
+    "sources": [
+      {
+        "sourceId": "select-0",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Woodblock/wood_click_pp_rr1.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "2c21a5de6f3ddd51ce851325ba6caa4a187422c51299da7b2fdc4f51ae5e9ee1",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "select",
+    "file": "select-alt.wav",
+    "take": 1,
+    "label": "写真や答えを選ぶ",
+    "material": "弱くたたいたウッドブロックの短い接点",
+    "durationMs": 140,
+    "bytes": 12392,
+    "peakDbFS": -22,
+    "rmsDbFS": -39.62,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "031287417e10f876ed11d8f71629ee94a9c2d8b043cb852ed3fe0608be9f9850",
+    "sources": [
+      {
+        "sourceId": "select-1",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Woodblock/wood_click_pp_rr2.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "94db112d562381852c6f7356a85090db25980ec6c9f1dbda0615bafac0fad7db",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 22.06
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "lift",
+    "file": "lift.wav",
+    "take": 0,
+    "label": "長押しで写真・動画を持ち上げる",
+    "material": "カードを持ち上げる短い摩擦のFoley",
+    "durationMs": 400,
+    "bytes": 35324,
+    "peakDbFS": -22.02,
+    "rmsDbFS": -35,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "dc32cb0aeb263554add8fc0a886e24fd5585df1eb8de27ef2f7f7145fbae2194",
+    "sources": [
+      {
+        "sourceId": "lift-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/hover-1.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "76c2b3e483ad9651652b8b223d2ca92eeb2d7f5b48fb17a300104c8d4c4b659a",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "lift",
+    "file": "lift-alt.wav",
+    "take": 1,
+    "label": "長押しで写真・動画を持ち上げる",
+    "material": "カードを持ち上げる短い摩擦のFoley",
+    "durationMs": 400,
+    "bytes": 35324,
+    "peakDbFS": -22,
+    "rmsDbFS": -36.32,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "2915d53c99653a821669e95400d139c77d83d757789f79ca136d5c08fa74373d",
+    "sources": [
+      {
+        "sourceId": "lift-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/hover-2.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "d5fa0dae64356bc42a745e79f9ceaac378b8cd371381002a41499088d8b54f97",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 2.02
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "place",
+    "file": "place.wav",
+    "take": 0,
+    "label": "写真・動画を置く",
+    "material": "カードが机に置かれるFoley",
+    "durationMs": 580,
+    "bytes": 51200,
+    "peakDbFS": -17,
+    "rmsDbFS": -42.01,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "c987bc313d683fd0849eb14f4e545ddd6c90b746832eb73b103b821c159f05e4",
+    "sources": [
+      {
+        "sourceId": "place-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/land-1.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "323020cca105b72d4c1b9f48c0131b3ea02294581add2472799160103c5822ad",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "place",
+    "file": "place-alt.wav",
+    "take": 1,
+    "label": "写真・動画を置く",
+    "material": "カードが机に置かれるFoley",
+    "durationMs": 580,
+    "bytes": 51200,
+    "peakDbFS": -17,
+    "rmsDbFS": -40.5,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "d8a91b0c61e8c91d6d4458ef8d86d22240ab82abc9bb734986fbee00184b2bd9",
+    "sources": [
+      {
+        "sourceId": "place-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/land-2.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "7bb925602999d2f8aa30e9ce86e5899548da707b1a42f71fbb49e42cba25ed57",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 7.03
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "uploaded",
+    "file": "uploaded.wav",
+    "take": 0,
+    "label": "選んだ写真・動画を送り終える",
+    "material": "カードが落ち着く接点と摩擦のFoley",
+    "durationMs": 620,
+    "bytes": 54728,
+    "peakDbFS": -19,
+    "rmsDbFS": -39.9,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "116097786f38c1aaf9698ff7ce5464c158dbe9fa6bb1e61023de7f6a5222e4cc",
+    "sources": [
+      {
+        "sourceId": "uploaded-0",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/land-3.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "0b6e8ddc945d9d8e8ba035e9713eede432e4336b4ef136a010afc0b143f3c8db",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "uploaded",
+    "file": "uploaded-alt.wav",
+    "take": 1,
+    "label": "選んだ写真・動画を送り終える",
+    "material": "カードが落ち着く接点と摩擦のFoley",
+    "durationMs": 620,
+    "bytes": 54728,
+    "peakDbFS": -19,
+    "rmsDbFS": -40.53,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "cf97582af60ce0b604430481b79f9b02caec5e669dd4bfa2ce0a2bb7c1962d08",
+    "sources": [
+      {
+        "sourceId": "uploaded-1",
+        "officialUrl": "https://raw.githubusercontent.com/coreyepstein/soft-sounds/f73f309fac6d526cc85c019219fa2b686ca75420/sounds/cards/land-4.mp3",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/coreyepstein/soft-sounds/blob/f73f309fac6d526cc85c019219fa2b686ca75420/LICENSE",
+        "sourceSha256": "b37a0030bb2fabc6d8d3b2f3bfcd3cd2b3ac7f8b2a381c8540cfdc1e536dc9c4",
+        "method": "生成Foley（Google Geminiの動画音声から作者が抽出・編集。実録ではない）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "videoReady",
+    "file": "videoReady.wav",
+    "take": 0,
+    "label": "待っていた動画ができる",
+    "material": "低めのハンドチャイムが静かに収まる余韻",
+    "durationMs": 1000,
+    "bytes": 88244,
+    "peakDbFS": -25.37,
+    "rmsDbFS": -32,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "db007a89f5285aabd88d21b00169e4ead8c83eb8fafba6d2aa61668ca87fa4b7",
+    "sources": [
+      {
+        "sourceId": "videoReady-0",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_D4_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "ab6598ca5d49f8d19f14b9e5fdfbdb35353ca7cc83e7d4f78946b6faa9371c67",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  },
+  {
+    "name": "videoReady",
+    "file": "videoReady-alt.wav",
+    "take": 1,
+    "label": "待っていた動画ができる",
+    "material": "低めのハンドチャイムが静かに収まる余韻",
+    "durationMs": 1000,
+    "bytes": 88244,
+    "peakDbFS": -24.58,
+    "rmsDbFS": -32,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sha256": "d90dec878127fe805d416760f6887912c8b7bf86039d6a586e6c5174bcb4f48e",
+    "sources": [
+      {
+        "sourceId": "videoReady-1",
+        "officialUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E4_r01_main.wav",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+        "sourceSha256": "7196b23009e1acc8e03591c35e54144487991c75cfe22413e84e0bbfeb478caf",
+        "method": "アコースティック楽器の実録（Versilian Studios）",
+        "trimStartMs": 0
+      }
+    ],
+    "processing": "44.1kHz mono PCM16 / HPF 80Hz・LPF 7kHz / 突出した接点を3:1で抑制 / 冒頭無音を整理 / 3ms立上り・末尾フェード / 音量調整。速度・音程の変更なし。"
+  }
+]

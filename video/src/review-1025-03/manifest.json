@@ -1,0 +1,252 @@
+[
+  {
+    "key": "quiet",
+    "plan": {
+      "scenes": [
+        {
+          "media_id": "m1",
+          "kind": "photo",
+          "caption": "ゆっくり歩けて楽しかった",
+          "said": true,
+          "beat": "moment"
+        },
+        {
+          "media_id": "m2",
+          "kind": "photo",
+          "caption": "予定を決めずに出かけた",
+          "said": true,
+          "beat": "moment"
+        },
+        {
+          "media_id": "m3",
+          "kind": "photo",
+          "caption": "",
+          "said": false,
+          "beat": "moment"
+        }
+      ],
+      "peak_media_id": "m3",
+      "trip_color": null,
+      "motifs": [],
+      "touches": [
+        {
+          "media_id": "m1",
+          "material": "時間",
+          "words": "ゆっくり歩けて楽しかった。",
+          "color": null,
+          "color_word": null,
+          "pace": "slow",
+          "light": "warm",
+          "word": "ゆっくり",
+          "word_style": "soft",
+          "remori_line": null,
+          "remori_mood": null
+        }
+      ],
+      "color_scenes": [],
+      "talked_media_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "keep_quote": "自分の歩幅で過ごせたことを覚えていたい。",
+      "quote": "座っているだけで満たされた。",
+      "title": "自分の歩幅で、ひと休み",
+      "talked_on": "2026-10-25",
+      "insight_label": "自分の歩幅の旅人",
+      "insight_sentence": "予定を決めずに歩いて、ひと休みする時間も大切にしていたのかも。"
+    },
+    "durationInFrames": 1087,
+    "fps": 30,
+    "width": 540,
+    "height": 960,
+    "starts": [
+      0,
+      111,
+      226,
+      307,
+      448,
+      640,
+      838
+    ],
+    "shots": {
+      "scene": 201,
+      "peak": 377,
+      "ending": 1037
+    },
+    "output": "video/out/1025-03/quiet.mp4"
+  },
+  {
+    "key": "sound",
+    "plan": {
+      "scenes": [
+        {
+          "media_id": "m1",
+          "kind": "photo",
+          "caption": "みんなで笑って楽しかった",
+          "said": true,
+          "beat": "moment"
+        },
+        {
+          "media_id": "m2",
+          "kind": "photo",
+          "caption": "思わず撮っていた",
+          "said": true,
+          "beat": "moment"
+        },
+        {
+          "media_id": "m3",
+          "kind": "video",
+          "caption": "",
+          "said": false,
+          "beat": "moment"
+        }
+      ],
+      "peak_media_id": "m3",
+      "trip_color": null,
+      "motifs": [],
+      "touches": [
+        {
+          "media_id": "m1",
+          "material": "気持ち",
+          "words": "みんなで笑って楽しかった。",
+          "color": null,
+          "color_word": null,
+          "pace": null,
+          "light": null,
+          "word": "楽しかった",
+          "word_style": "beat",
+          "remori_line": null,
+          "remori_mood": "happy"
+        }
+      ],
+      "color_scenes": [],
+      "talked_media_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "keep_quote": "音と一緒にあの日の時間を覚えていたい。",
+      "quote": "この音を聞くとあの日に戻れる。",
+      "title": "音まで、覚えていたい",
+      "talked_on": "2026-10-25",
+      "insight_label": "音で戻れる仲間",
+      "insight_sentence": "思わず撮った音を、あの日に戻る手がかりにしているのかも。"
+    },
+    "durationInFrames": 1077,
+    "fps": 30,
+    "width": 540,
+    "height": 960,
+    "starts": [
+      0,
+      111,
+      192,
+      273,
+      438,
+      630,
+      828
+    ],
+    "shots": {
+      "scene": 201,
+      "peak": 343,
+      "ending": 1027
+    },
+    "output": "video/out/1025-03/sound.mp4"
+  },
+  {
+    "key": "camp",
+    "plan": {
+      "scenes": [
+        {
+          "media_id": "m1",
+          "kind": "photo",
+          "caption": "オレンジの光がきれいだった",
+          "said": true,
+          "beat": "moment"
+        },
+        {
+          "media_id": "m2",
+          "kind": "photo",
+          "caption": "ただのキャンプだと思ってた",
+          "said": true,
+          "beat": "moment"
+        },
+        {
+          "media_id": "m3",
+          "kind": "photo",
+          "caption": "",
+          "said": false,
+          "beat": "moment"
+        }
+      ],
+      "peak_media_id": "m3",
+      "trip_color": null,
+      "motifs": [],
+      "touches": [
+        {
+          "media_id": "m1",
+          "material": "色",
+          "words": "オレンジの光がきれいだった。",
+          "color": "yuyake",
+          "color_word": "オレンジ",
+          "pace": null,
+          "light": null,
+          "word": "オレンジ",
+          "word_style": "soft",
+          "remori_line": null,
+          "remori_mood": null
+        },
+        {
+          "media_id": "m2",
+          "material": "期待",
+          "words": "ただのキャンプだと思ってた。",
+          "color": null,
+          "color_word": null,
+          "pace": "quick",
+          "light": "warm",
+          "word": null,
+          "word_style": null,
+          "remori_line": null,
+          "remori_mood": null
+        }
+      ],
+      "color_scenes": [
+        {
+          "media_id": "m1",
+          "color": "yuyake",
+          "word": "オレンジ"
+        }
+      ],
+      "talked_media_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "keep_quote": "気をつかわずに笑えた時間を忘れたくない。",
+      "quote": "同じところで笑っていた。",
+      "title": "旅先で見つけた、小さな灯り",
+      "talked_on": "2026-10-25",
+      "insight_label": "灯りを囲む仲間",
+      "insight_sentence": "オレンジの光を見ながら、同じところで笑える時間を大事にしたかったのかも。"
+    },
+    "durationInFrames": 1091,
+    "fps": 30,
+    "width": 540,
+    "height": 960,
+    "starts": [
+      0,
+      111,
+      226,
+      311,
+      452,
+      644,
+      842
+    ],
+    "shots": {
+      "scene": 201,
+      "peak": 381,
+      "ending": 1041
+    },
+    "output": "video/out/1025-03/camp.mp4"
+  }
+]

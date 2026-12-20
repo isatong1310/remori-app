@@ -1,0 +1,17 @@
+REMORIの36場面・72種類の効果音
+
+公式配布のCC0 1.0原本を切り出し、整音・ミックスした音です。
+従来の正弦波・乱数ノイズで合成した音は使用していません。
+原本の商用利用・編集・製品への同梱・再配布は許可され、クレジット表示は不要です。
+
+出どころ・原作者・録音／生成の別・個別の利用条件: SOURCES.md
+固定URL・取得SHA-256: video/scene-sound-sources.json
+加工方法: video/scene-sound-recipes.mjs
+
+OpenSFXは全体のCC BY-SAではなく、公式READMEが認める各編集済み音のCC0を選択しています。
+個別CC0の明記がない音は使用していません。
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+48kHz・16bit PCM・mono。各場面に2種類。
+元の音色と長さを保って等速再生し、動作の打点へ合わせます。
+再生成: node video/make-scene-sounds.mjs --source-dir <原本キャッシュ>

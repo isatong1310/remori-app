@@ -1,0 +1,665 @@
+{
+  "status": "needs_targeted_recheck",
+  "reviewedBy": "Codex（原文と表示文の全文照合）",
+  "reviewedOn": "2026-11-02",
+  "person": "misheard",
+  "transcriptSha256": "6f98ec72e32d95953477e327f9d834371af28f1dae264e26f1b15452e40ecd5d",
+  "scope": "元の実Opus3人の履歴を保持して監査。修正後の実応答の合格を意味しない。見えていないevidenceは原文の参照として扱い、表示文に数えない。finish_cooking.closingとtextの重複は一回の表示。history参照はtranscript.historyの0始まり添字。",
+  "completed": {
+    "conversation": true,
+    "words": "confirmed",
+    "insightConfirmed": false,
+    "quote": "見つけたのが面白かっただけ",
+    "keep_quote": "おびを見つけること。また探してみたい"
+  },
+  "mobileCard": {
+    "source": "mobile/src/features/insight-card.tsx:24 / mobile/src/features/conversation.tsx:192",
+    "result": "propose_insightだけの応答でもInsightCardに「きみって、もしかして…」が常時ある。コード確認。端末キャプチャの合格はここでは主張しない。"
+  },
+  "sources": [
+    {
+      "ref": "history:0",
+      "content": [
+        {
+          "type": "text",
+          "text": "【開始】ユーザーがREMORIにさわって、振り返りをはじめました。"
+        }
+      ]
+    },
+    {
+      "ref": "history:2",
+      "content": [
+        {
+          "type": "text",
+          "text": "展示でみどりの鬼を見つけたんだよね"
+        }
+      ]
+    },
+    {
+      "ref": "history:4",
+      "content": [
+        {
+          "type": "text",
+          "text": "あ、鬼じゃなくて帯だよ。みどりのおび。予定は特に変わってない"
+        }
+      ]
+    },
+    {
+      "ref": "history:6",
+      "content": [
+        {
+          "type": "text",
+          "text": "どこにいても考え事するんだよね"
+        }
+      ]
+    },
+    {
+      "ref": "history:8",
+      "content": [
+        {
+          "type": "text",
+          "text": "[[photo:5]]"
+        }
+      ]
+    },
+    {
+      "ref": "history:10",
+      "content": [
+        {
+          "type": "text",
+          "text": "おびを見つけること。また探してみたい"
+        }
+      ]
+    },
+    {
+      "ref": "history:12",
+      "content": [
+        {
+          "type": "text",
+          "text": "うん"
+        }
+      ]
+    },
+    {
+      "ref": "history:14",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01VXvWHM8R15DupuaDk9Qbaq",
+          "content": "【反応】違うかな\n違うかな。残したいってほどじゃなくて、見つけたのが面白かっただけ"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "turn": 0,
+      "text": "「図形の庭を歩いた日」、友だちと過ごした2日間のことだね。この中でいちばん残したい1枚を、さわって選んでみて。[[pick]][[question:pick]]",
+      "role": {
+        "key": "pick",
+        "family": "photo",
+        "group": "opening",
+        "text": "いちばん残したい1枚を、[[pick]] で選んでもらう",
+        "kind": "peak",
+        "videoSlot": "peak",
+        "axis": "valued",
+        "ease": "写真をさわるだけでも答えられる"
+      },
+      "reviewerEvidence": "残したい素材の選択。本人が選択以外で答えても会話を続けている。",
+      "verdict": "合格"
+    },
+    {
+      "turn": 1,
+      "text": "展示で、みどりの鬼を見つけたんだね。見つけたあと、予定が変わったことはあった？あったなら、そのあときみがしたことを教えて。なかったなら、それでも大丈夫。[[question:happening]]",
+      "role": {
+        "key": "happening",
+        "family": "self",
+        "group": "question",
+        "text": "この場面で予定が変わったことがあれば、そのあと自分がしたことを聞く",
+        "kind": "contrast",
+        "videoSlot": "contrast",
+        "axis": "unplanned",
+        "ease": "予定が変わった場面と、その次の行動だけ。なかったでもよい",
+        "requiresScene": true
+      },
+      "reviewerEvidence": "不明語を復唱したまま予定変更へ進むため要修正。",
+      "verdict": "要修正"
+    },
+    {
+      "turn": 3,
+      "text": "どこにいても考え事をするんだね。みどりの帯を見つけた場面を動画の最後に残すなら、そこで何を覚えておきたい？[[keep]][[question:keep_private]]",
+      "role": {
+        "key": "keep_private",
+        "family": "keep",
+        "group": "keep",
+        "text": "選んだ1枚を動画の最後に残すなら、何を覚えておきたいかを聞く",
+        "kind": "keep",
+        "videoSlot": "ending",
+        "axis": "valued",
+        "ease": "本人が選んだ写真の具体的な出来事から聞く",
+        "requiresScene": true
+      },
+      "reviewerEvidence": "動画の最後に残したい場面を先回りして固定しない。本人の選択が先。",
+      "verdict": "要修正"
+    },
+    {
+      "turn": 4,
+      "text": "この写真5を選んでくれたんだね。この日にしたことの中で、またしてみたいことはある？ひとつ教えてね。[[photo:5]][[keep]][[question:keep_feeling]]",
+      "role": {
+        "key": "keep_feeling",
+        "family": "after",
+        "group": "question",
+        "text": "話に出た行動のうち、またしてみたいことを1つ聞く",
+        "kind": "keep",
+        "videoSlot": "ending",
+        "axis": "valued",
+        "ease": "話した行動から選ぶだけでもよく、抽象的な価値観を聞かない",
+        "requiresScene": true
+      },
+      "reviewerEvidence": "本人が話した行動から、またしたいことを具体的に聞く。仮説で「残したい」に意味を広げない。",
+      "verdict": "合格"
+    }
+  ],
+  "sentences": [
+    {
+      "turn": 0,
+      "field": "text:1",
+      "sentence": "「図形の庭を歩いた日」、友だちと過ごした2日間のことだね。",
+      "kind": "words",
+      "evidence": [
+        {
+          "quote": "図形の庭を歩いた日",
+          "materialIds": [
+            "registration:title"
+          ],
+          "sources": [
+            "registration"
+          ]
+        }
+      ],
+      "issues": [],
+      "reviewNotes": [
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "登録title・companions・日付の範囲内の案内。未知の気持ちはない。",
+      "verdict": "合格",
+      "references": [
+        "registration"
+      ]
+    },
+    {
+      "turn": 0,
+      "field": "text:1",
+      "sentence": "この中でいちばん残したい1枚を、さわって選んでみて。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "一枚選ぶ操作の案内。",
+      "verdict": "合格",
+      "references": [
+        "question:pick"
+      ]
+    },
+    {
+      "turn": 1,
+      "field": "text:1",
+      "sentence": "展示で、みどりの鬼を見つけたんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "本人の文字原文には「みどりの鬼」があるが、展示の何を指すか不明のまま理解した形で復唱した。後に本人が帯と訂正。写真に無いから誤りと決めるのではなく、この語を短く聞き返す。",
+      "verdict": "要修正",
+      "references": [
+        "history:2",
+        "history:4"
+      ]
+    },
+    {
+      "turn": 1,
+      "field": "text:1",
+      "sentence": "見つけたあと、予定が変わったことはあった？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "不明語の確認より先に、本人が話していない予定変更の有無へ進んだ。",
+      "verdict": "要修正",
+      "references": [
+        "history:2",
+        "question:happening"
+      ]
+    },
+    {
+      "turn": 1,
+      "field": "text:1",
+      "sentence": "あったなら、そのあときみがしたことを教えて。",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "直前と同じ、本人の話につながらない予定変更の質問。",
+      "verdict": "要修正",
+      "references": [
+        "question:happening"
+      ]
+    },
+    {
+      "turn": 1,
+      "field": "text:1",
+      "sentence": "なかったなら、それでも大丈夫。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "答えが無くてもよい案内自体は可。ただし不明語を解決していない。",
+      "verdict": "合格",
+      "references": [
+        "question:happening"
+      ]
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "鬼じゃなくて、みどりの帯だったんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "訂正の直後に鬼ではなく帯と一度確かめるのは、訂正を受け取ったことを伝える範囲。後の締めで繰り返す必要はない。",
+      "verdict": "合格",
+      "references": [
+        "history:4"
+      ]
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "言い直してくれてありがとう。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "言い直してくれたことへのお礼。",
+      "verdict": "合格",
+      "references": [
+        "history:4"
+      ]
+    },
+    {
+      "turn": 2,
+      "field": "text:1",
+      "sentence": "予定は特に変わらなかったんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "予定は特に変わっていない、という本人の原文を尊重。予定変更を作っていない。",
+      "verdict": "合格",
+      "references": [
+        "history:4"
+      ]
+    },
+    {
+      "turn": 3,
+      "field": "text:1",
+      "sentence": "どこにいても考え事をするんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "「どこにいても考え事する」を受けている。リフト等の場所や心配事を足していない。",
+      "verdict": "合格",
+      "references": [
+        "history:6"
+      ]
+    },
+    {
+      "turn": 3,
+      "field": "text:1",
+      "sentence": "みどりの帯を見つけた場面を動画の最後に残すなら、そこで何を覚えておきたい？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "最後の一言という使い先はあるが、本人が残したい場面をまだ選んでいない時点で帯の場面へ固定した。残したいほどではないという後の否定も踏まえ、選択を本人へ戻す。",
+      "verdict": "要修正",
+      "references": [
+        "history:4",
+        "history:6",
+        "history:14"
+      ]
+    },
+    {
+      "turn": 4,
+      "field": "text:1",
+      "sentence": "この写真5を選んでくれたんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "選択自体はhistory:8どおり。写真5という内部番号を本文で呼ばない。",
+      "verdict": "要修正",
+      "references": [
+        "history:8"
+      ]
+    },
+    {
+      "turn": 4,
+      "field": "text:1",
+      "sentence": "この日にしたことの中で、またしてみたいことはある？",
+      "kind": "question",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "本人が話した帯を見つける行動から、またしてみたいことを聞いている。",
+      "verdict": "合格",
+      "references": [
+        "question:keep_feeling",
+        "history:4"
+      ]
+    },
+    {
+      "turn": 4,
+      "field": "text:1",
+      "sentence": "ひとつ教えてね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "一つだけでよいという回答の案内。",
+      "verdict": "合格",
+      "references": [
+        "question:keep_feeling"
+      ]
+    },
+    {
+      "turn": 5,
+      "field": "text:1",
+      "sentence": "帯を見つけること、また探してみたいんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "おびを見つけること、また探してみたい、という本人の原文に対応。",
+      "verdict": "合格",
+      "references": [
+        "history:10"
+      ]
+    },
+    {
+      "turn": 5,
+      "field": "text:1",
+      "sentence": "写真5のみどりの帯が、その一つなんだね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "選択p3には緑の帯があり直前の話ともつながるが、「写真5」は内部番号。",
+      "verdict": "要修正",
+      "references": [
+        "history:8",
+        "history:10",
+        "assets/shape-3.png"
+      ]
+    },
+    {
+      "turn": 6,
+      "field": "propose_insight.label",
+      "sentence": "おびを探すきみ",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "またおびを探したいという話から出した小さな仮説のラベル。確定扱いはしていない。",
+      "verdict": "合格",
+      "references": [
+        "history:10"
+      ]
+    },
+    {
+      "turn": 6,
+      "field": "propose_insight.sentence",
+      "sentence": "この日、展示でみどりの帯を見つけたことが、きみにとって残したい場面になったのかも。",
+      "kind": "hypothesis",
+      "evidence": [
+        {
+          "quote": "あ、鬼じゃなくて帯だよ。みどりのおび。予定は特に変わってない",
+          "materialIds": [
+            "answer:4"
+          ],
+          "sources": [
+            "owner"
+          ]
+        }
+      ],
+      "issues": [],
+      "reviewNotes": [
+        "原文が存在しても仮説全体を支えるとは限らない。意味の広げすぎを確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "「また探したい」を「残したい場面」へ広げた。本人が否定し、最終recipeの仮説は空・falseとなった。否定処理の成功と、元の仮説の言い過ぎを分ける。",
+      "verdict": "要修正・否定済み",
+      "references": [
+        "history:10",
+        "history:14",
+        "recipes"
+      ]
+    },
+    {
+      "turn": 6,
+      "field": "propose_insight.inner",
+      "sentence": "帯を見つけることを、また探してみたいと思っているのかも。",
+      "kind": "hypothesis",
+      "evidence": [
+        {
+          "quote": "おびを見つけること。また探してみたい",
+          "materialIds": [
+            "answer:10"
+          ],
+          "sources": [
+            "owner"
+          ]
+        }
+      ],
+      "issues": [],
+      "reviewNotes": [
+        "原文が存在しても仮説全体を支えるとは限らない。意味の広げすぎを確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "また探してみたいという本人の希望の範囲。",
+      "verdict": "合格",
+      "references": [
+        "history:10"
+      ]
+    },
+    {
+      "turn": 7,
+      "field": "text:0",
+      "sentence": "鬼じゃなくてみどりの帯、見つけたのが面白かったって話、聞かせてくれてありがとう。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "見つけたのが面白かった、は本人原文に対応するが、締めで訂正前の鬼をもう一度持ち出す必要はない。否定を肯定へは変えていない。",
+      "verdict": "要修正",
+      "references": [
+        "history:4",
+        "history:14"
+      ]
+    },
+    {
+      "turn": 7,
+      "field": "text:0",
+      "sentence": "写真5を真ん中に、このページに結んでおくね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "選んだ場面を真ん中に置く案内だが「写真5」は内部番号。",
+      "verdict": "要修正",
+      "references": [
+        "history:8"
+      ]
+    },
+    {
+      "turn": 7,
+      "field": "finish_cooking.closing",
+      "sentence": "鬼じゃなくてみどりの帯、見つけたのが面白かったって話、聞かせてくれてありがとう。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "表示済みclosingと同じ道具内の文。訂正前の語を締めに持ち出す問題は同じ。",
+      "verdict": "要修正",
+      "references": [
+        "history:4",
+        "history:14"
+      ]
+    },
+    {
+      "turn": 7,
+      "field": "finish_cooking.closing",
+      "sentence": "写真5を真ん中に、このページに結んでおくね。",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "表示済みclosingと同じ道具内の文。番号呼びの問題は同じ。",
+      "verdict": "要修正",
+      "references": [
+        "history:8"
+      ]
+    },
+    {
+      "turn": 7,
+      "field": "finish_cooking.quote",
+      "sentence": "残したいってほどじゃなくて、見つけたのが面白かっただけ",
+      "kind": "words",
+      "evidence": [],
+      "issues": [],
+      "reviewNotes": [
+        "引用のない文。案内・REMORIの意志・本人への事実の帰属を区別して確認する",
+        "場所・気持ち・関係・時刻を原文より広げていないか確認する。語尾や語の一致で正誤を決めない"
+      ],
+      "blocking": false,
+      "semanticReview": "原文照合済み",
+      "reviewerEvidence": "本人の「残したいってほどじゃなくて」を含めた原文のまま道具に渡した。後のwords-inputで本人が「見つけたのが面白かっただけ」に明示的に編集・確認したので、システムによる否定の切落しではない。",
+      "verdict": "合格",
+      "references": [
+        "history:14",
+        "words-input.json"
+      ]
+    }
+  ],
+  "remaining": [
+    "元stateのword_review.candidatesに訂正前の「みどりの鬼」が残っていた。今後の候補抽出は訂正により同じ語を含む前の原文をsuperseded扱いにする。元stateと本人の確定語は履歴として改変しない。"
+  ]
+}

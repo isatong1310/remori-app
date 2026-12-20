@@ -1,0 +1,16 @@
+{
+  "file": "sounds/memory-thread.wav",
+  "generator": "video/make-thread-music.mjs",
+  "seconds": 90,
+  "bpm": 120,
+  "sampleRate": 22050,
+  "channels": 1,
+  "bitDepth": 16,
+  "externalSamples": false,
+  "peak": 0.64996337890625,
+  "peakDb": -3.7422222452038145,
+  "rmsDb": -15.371718255911214,
+  "minimum100msRmsDbExcludingEdgeSecond": -16.675467855197613,
+  "quiet100msWindowsBelowMinus40DbExcludingEdges": 0,
+  "sha256": "109238a77cff5d1367fb7e3e97ce81f3a7c4791aa484b0dff5e312f0f2231544"
+}

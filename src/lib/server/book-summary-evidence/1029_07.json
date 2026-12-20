@@ -1,0 +1,35 @@
+[
+  {
+    "trips": 10,
+    "discoveryCharacters": 4344,
+    "discoveryUtf8Bytes": 12092,
+    "conversationCharacters": 3735,
+    "conversationUtf8Bytes": 10645,
+    "talkCharacters": 866,
+    "insightCharacters": 950,
+    "noteCharacters": 498,
+    "cards": 2
+  },
+  {
+    "trips": 50,
+    "discoveryCharacters": 4344,
+    "discoveryUtf8Bytes": 12092,
+    "conversationCharacters": 3735,
+    "conversationUtf8Bytes": 10645,
+    "talkCharacters": 866,
+    "insightCharacters": 950,
+    "noteCharacters": 498,
+    "cards": 2
+  },
+  {
+    "trips": 100,
+    "discoveryCharacters": 4344,
+    "discoveryUtf8Bytes": 12092,
+    "conversationCharacters": 3736,
+    "conversationUtf8Bytes": 10646,
+    "talkCharacters": 866,
+    "insightCharacters": 950,
+    "noteCharacters": 498,
+    "cards": 2
+  }
+]

@@ -1,0 +1,1 @@
+export function remoriPerformance(input: { action: 'guide' | 'hop' | 'peek' | 'listen' | 'tie'; frame: number; fps?: number; duration: number; index?: number; words?: boolean; pace?: 'natural' | 'brisk' | 'gentle' }): { x: number; y: number; width: number; height: number; angle: number; scale: number; pose: string; progress: number; thread: boolean };

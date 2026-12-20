@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011CgdpwuQt6kdhuun2gzew6",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"summary\":\"カラーバーの上を斜めの虹色の線が動き、白または黒の四角とチェッカー模様が映る映像。\",\"label\":\"カラーバー\",\"sure\":true,\"notice\":\"人物は写っていないため、顔の位置は推定していません。\",\"moments\":[{\"from\":0,\"to\":2,\"what\":\"斜めの虹色の線が左上から右下へ動き、白い四角は静止している\",\"energy\":3,\"sure\":true},{\"from\":2,\"to\":4,\"what\":\"虹色の線が左下から右上へ動き、白い四角と黒い四角が交互に現れる\",\"energy\":3,\"sure\":true},{\"from\":4,\"to\":6,\"what\":\"虹色の線が複数の方向へ動き、灰色の縦棒が左右の位置を変える\",\"energy\":4,\"sure\":true}],\"best\":{\"from\":2,\"to\":4},\"face\":{\"x\":null,\"y\":null},\"sharp_at\":0.5}"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4556,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 310,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

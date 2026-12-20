@@ -1,0 +1,30 @@
+{
+  "request": "1029_07",
+  "server": {
+    "command": "node --experimental-vm-modules --test src/lib/server/*.test.mjs src/lib/server/cooking/*.test.mjs src/lib/server/kizuki/kizuki.test.mjs",
+    "passed": 172,
+    "failed": 0,
+    "typecheck": "npx next typegen && npx tsc --noEmit -p .: passed",
+    "srcLint": "npx eslint src: 0 errors, 1 existing warning in cooking/visuals.ts"
+  },
+  "mobile": {
+    "tests": "npm test: 297 passed, 0 failed",
+    "typecheck": "npx tsc --noEmit: passed",
+    "lint": "npm run lint: passed",
+    "screens": "mobile/review/1029_07/validation.json"
+  },
+  "wholeRepositoryLint": {
+    "command": "npm run lint",
+    "errors": 9,
+    "warnings": 6,
+    "unchangedErrorFiles": [
+      "design/from-chatgpt/app-ui-a2/source/assets.cjs",
+      "design/from-chatgpt/app-ui-a2/source/build.cjs",
+      "video/src/RememberedColor.tsx"
+    ]
+  },
+  "data": "synthetic fixtures; AI, DB, auth and locks mocked",
+  "realAiCalls": 0,
+  "databaseChangesApplied": false,
+  "productionOrDistribution": false
+}

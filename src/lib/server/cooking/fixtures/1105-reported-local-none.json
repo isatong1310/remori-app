@@ -1,0 +1,8 @@
+{
+  "source": "8603fd5aを実Opusで確認した社長の報告から、原文のまま固定した一問一答。talkative-1105の全文・生応答は作業ブランチに未収録。前後の会話はテスト内の架空の再現条件。",
+  "questionTurn": 5,
+  "question": "この写真の中で、いちばんもう一度見たいところはどこ？",
+  "answer": "うーん、特にないかな",
+  "observedNextTool": "finish_cooking",
+  "observedInsightCount": 0
+}

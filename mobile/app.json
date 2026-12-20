@@ -1,0 +1,154 @@
+{
+  "expo": {
+    "name": "REMORI",
+    "slug": "remori",
+    "owner": "remori-official",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "remori",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "jp.remori.app",
+      "supportsTablet": false,
+      "associatedDomains": [
+        "applinks:remori.jp"
+      ],
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "ja",
+        "CFBundleLocalizations": [
+          "ja"
+        ]
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "package": "jp.remori.app",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#361207"
+      },
+      "permissions": [
+        "android.permission.NFC"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.CAMERA"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "remori.jp",
+              "pathPrefix": "/p/"
+            },
+            {
+              "scheme": "https",
+              "host": "remori.jp",
+              "pathPrefix": "/r/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFEFC",
+          "image": "./assets/splash.png",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "REMORIの底にタッチして、きみのものにつなぐよ。",
+          "includeNdefEntitlement": false
+        }
+      ],
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "いまいる場所を、思い出の地図で見つけるよ。",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "この思い出から、残したい写真・動画を選ぶよ。選んだものだけを、REMORIと話すときに使うよ。",
+          "cameraPermission": false,
+          "microphonePermission": "REMORIに思い出のことを声で話すときに、マイクを使います。"
+        }
+      ],
+      "expo-asset",
+      "expo-video",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "REMORIに思い出のことを声で話すときに、マイクを使います。",
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-web-browser",
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.928697952121-6fn8n8dgfucvf8v12g9a2ssnu1ofb5rn"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "REMORIに思い出のことを声で話すときに、マイクを使います。",
+          "speechRecognitionPermission": "話した声を文字にして、REMORIとの会話に使います。"
+        }
+      ],
+      "react-native-compressor",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#c91e28",
+          "defaultChannel": "video-ready"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "icon": "./assets/icon.png",
+    "extra": {
+      "eas": {
+        "projectId": "b3a6dec8-1647-42fd-80ea-c0743293e0eb"
+      }
+    }
+  }
+}

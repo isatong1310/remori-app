@@ -1,0 +1,372 @@
+{
+  "participants": [
+    {
+      "id": "student",
+      "home": {
+        "talk": {
+          "state": "waiting",
+          "availableAt": "2026-10-31T15:57:46.116Z"
+        },
+        "questions": [
+          {
+            "question": "景色をゆっくり見られる楽さと、待ってくれる安心感に共通しているのは何だろう？",
+            "state": "waiting",
+            "answeredMemoryId": null,
+            "answeredAt": null
+          },
+          {
+            "question": "旅先で、景色を眺めて待つことと、笑って長居することなら、どちらを大事にしたい？",
+            "state": "waiting",
+            "answeredMemoryId": null,
+            "answeredAt": null
+          },
+          {
+            "question": "旅先で、先に決めた予定とその場で出る案、どちらを大事にしたい？",
+            "state": "answered",
+            "answeredMemoryId": "adb57f1d-af85-4552-92eb-3dc23007df6a",
+            "answeredAt": "2026-10-30T15:57:28.209Z"
+          }
+        ],
+        "changes": [],
+        "changeItems": [],
+        "insight": {
+          "id": "6e4aeed5-a281-89bf-a879-e36274b33ce0",
+          "aboutId": "adb57f1d-af85-4552-92eb-3dc23007df6a",
+          "createdAt": "2026-10-30T15:57:28.211Z",
+          "metaphor": "",
+          "meaning": "雨の高原の喫茶店でも夕方の湖のベンチでも、予定より長くなった時間をあわてず過ごす場面が残っているのかも",
+          "change": "前の雨の高原では自分の提案で流れを変えたけど、夕方の湖では友だちのペースに合わせて待ったのかも",
+          "trips": [
+            "雨の高原",
+            "夕方の湖"
+          ],
+          "question": "旅先で、景色を眺めて待つことと、笑って長居することなら、どちらを大事にしたい？",
+          "carried": "keep",
+          "reaction": "partly",
+          "format": "finding",
+          "sides": [
+            "景色を眺めて待つ",
+            "笑って長居する"
+          ],
+          "initialLeaning": "a",
+          "evidence": [
+            {
+              "eventId": "adb57f1d-af85-4552-92eb-3dc23007df6a",
+              "title": "夕方の湖",
+              "scene": "写真を撮る連れを、ベンチから待つ時間"
+            },
+            {
+              "eventId": "e0d05f7b-5aed-410c-bd5f-a664f620320e",
+              "title": "雨の高原",
+              "scene": "地図の落書きで盛り上がり、居続けた店"
+            },
+            {
+              "eventId": "e0d05f7b-5aed-410c-bd5f-a664f620320e",
+              "title": "雨の高原",
+              "scene": "皆が予定変更に付き合った場面"
+            }
+          ],
+          "ownWords": "",
+          "reason": "meaning"
+        },
+        "insightFailed": false,
+        "insights": [
+          {
+            "id": "6e7d567b-543f-8cae-ad28-0d646bfa276c",
+            "createdAt": "2026-10-30T15:55:52.203Z",
+            "metaphor": "雨の高原では、展望台に行けなくなった場面で喫茶店を持ち出し、仲間がその流れに加わった雰囲気まで覚えていたいのかも",
+            "trips": [
+              "雨の高原"
+            ],
+            "reaction": "partly"
+          }
+        ],
+        "connections": [],
+        "comparisons": [
+          {
+            "key": "answer:3b49920c-07a5-47a4-a5e3-10b3a2817f4e",
+            "question": "旅先で、先に決めた予定とその場で出る案、どちらを大事にしたい？",
+            "before": {
+              "title": "持っていくとき",
+              "answer": "その場で出る案"
+            },
+            "after": {
+              "title": "夕方の湖",
+              "answer": "その場で出る案"
+            },
+            "state": "same",
+            "reaction": null
+          }
+        ],
+        "baseline": null,
+        "thread": [
+          {
+            "id": "e0d05f7b-5aed-410c-bd5f-a664f620320e",
+            "title": "雨の高原",
+            "date": "2026-08-10",
+            "heavy": false,
+            "label": "喫茶店の言い出し係",
+            "valued": "人",
+            "change": null
+          },
+          {
+            "id": "adb57f1d-af85-4552-92eb-3dc23007df6a",
+            "title": "夕方の湖",
+            "date": "2026-09-10",
+            "heavy": false,
+            "label": null,
+            "valued": "景色",
+            "change": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "worker",
+      "home": {
+        "talk": {
+          "state": "waiting",
+          "availableAt": "2026-10-31T16:04:03.817Z"
+        },
+        "questions": [
+          {
+            "question": "「皆が困らないように先回り」と「同じペースで迷える」に共通しているのは何だろう？",
+            "state": "waiting",
+            "answeredMemoryId": null,
+            "answeredAt": null
+          },
+          {
+            "question": "段取りを練るとゆとりを待つに共通しているのは何だろう？",
+            "state": "answered",
+            "answeredMemoryId": "91643253-e899-4a8f-92cb-5cdf108d8857",
+            "answeredAt": "2026-10-30T16:03:30.999Z"
+          },
+          {
+            "question": "予定どおりに進めると話の流れにまかせるに共通しているのは何だろう？",
+            "state": "waiting",
+            "answeredMemoryId": null,
+            "answeredAt": null
+          }
+        ],
+        "changes": [],
+        "changeItems": [],
+        "insight": {
+          "id": "64d83a14-2545-814d-a691-b6af41e66c1d",
+          "aboutId": "6f0f3c43-05c9-4c44-9106-a2c2fe09597f",
+          "createdAt": "2026-10-30T16:01:35.018Z",
+          "metaphor": "",
+          "meaning": "島の寄り道では船の遅れの後、寄り道の時間を友達に委ねて花の話が広がり、城下町の週末では茶屋で会話が続いた。皆が加わりやすい形を整える延長に、間を待つことがあるのかも",
+          "change": "",
+          "trips": [
+            "島の寄り道",
+            "城下町の週末"
+          ],
+          "question": "段取りを練るとゆとりを待つに共通しているのは何だろう？",
+          "carried": "keep",
+          "reaction": "partly",
+          "format": "question",
+          "sides": [
+            "段取りを練る",
+            "ゆとりを待つ"
+          ],
+          "initialLeaning": "both",
+          "evidence": [
+            {
+              "eventId": "6f0f3c43-05c9-4c44-9106-a2c2fe09597f",
+              "title": "島の寄り道",
+              "scene": "船の遅延で美術館のひとつを見送り、寄り道の先導は友達へ"
+            },
+            {
+              "eventId": "6f0f3c43-05c9-4c44-9106-a2c2fe09597f",
+              "title": "島の寄り道",
+              "scene": "道端の花の名前をみんなで当て合った時間"
+            },
+            {
+              "eventId": "c3cabef2-06f2-4235-b893-e0dca47152f5",
+              "title": "城下町の週末",
+              "scene": "茶屋で会話が長く続いた時間"
+            }
+          ],
+          "ownWords": "共通点は「間を待つ」より、皆が居やすい状態を作りたいことだと思う。ただ花の話は友達の発案に乗れた時間でもあった。",
+          "reason": "meaning"
+        },
+        "insightFailed": true,
+        "insights": [
+          {
+            "id": "1c7841f3-674a-8f1c-a062-5212ca0e1a8f",
+            "createdAt": "2026-10-30T15:59:49.747Z",
+            "metaphor": "城下町の週末では、時計を気にしながらも、茶屋で皆と同じ場所にいた。予定を持ったまま、その場の流れに入ることもあるのかも",
+            "trips": [
+              "城下町の週末"
+            ],
+            "reaction": "partly"
+          }
+        ],
+        "connections": [
+          {
+            "id": "64d83a14-2545-814d-a691-b6af41e66c1d:6f0f3c43-05c9-4c44-9106-a2c2fe09597f:c3cabef2-06f2-4235-b893-e0dca47152f5",
+            "from": "6f0f3c43-05c9-4c44-9106-a2c2fe09597f",
+            "to": "c3cabef2-06f2-4235-b893-e0dca47152f5",
+            "text": "共通点は「間を待つ」より、皆が居やすい状態を作りたいことだと思う。ただ花の話は友達の発案に乗れた時間でもあった。",
+            "confirmed": true,
+            "corrected": true
+          }
+        ],
+        "comparisons": [
+          {
+            "key": "answer:53292da6-dddb-4ae4-bb47-cc40a71540e7",
+            "question": "段取りを練るとゆとりを待つに共通しているのは何だろう？",
+            "before": {
+              "title": "持っていくとき",
+              "answer": "どっちも"
+            },
+            "after": {
+              "title": "森の昼休み",
+              "answer": "どっちも"
+            },
+            "state": "same",
+            "reaction": null
+          }
+        ],
+        "baseline": null,
+        "thread": [
+          {
+            "id": "c3cabef2-06f2-4235-b893-e0dca47152f5",
+            "title": "城下町の週末",
+            "date": "2026-07-10",
+            "heavy": false,
+            "label": "時計を忘れた段取り役",
+            "valued": "人",
+            "change": null
+          },
+          {
+            "id": "6f0f3c43-05c9-4c44-9106-a2c2fe09597f",
+            "title": "島の寄り道",
+            "date": "2026-08-10",
+            "heavy": false,
+            "label": null,
+            "valued": "人",
+            "change": null
+          },
+          {
+            "id": "91643253-e899-4a8f-92cb-5cdf108d8857",
+            "title": "森の昼休み",
+            "date": "2026-09-10",
+            "heavy": false,
+            "label": null,
+            "valued": "人",
+            "change": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "solo",
+      "home": {
+        "talk": {
+          "state": "waiting",
+          "availableAt": "2026-10-31T16:10:21.990Z"
+        },
+        "questions": [
+          {
+            "question": "選べるとペースが続くに共通しているのは何だろう？",
+            "state": "waiting",
+            "answeredMemoryId": null,
+            "answeredAt": null
+          },
+          {
+            "question": "店で話すと店を後にするに共通しているのは何だろう？",
+            "state": "answered",
+            "answeredMemoryId": "4670404e-02a2-4ba1-961d-da77717681ca",
+            "answeredAt": "2026-10-30T16:08:05.780Z"
+          }
+        ],
+        "changes": [],
+        "changeItems": [],
+        "insight": {
+          "id": "765a3a78-a90b-882e-a594-b704e1a58b88",
+          "aboutId": "b1f165db-fab6-4ab7-a0d5-5b024a335275",
+          "createdAt": "2026-10-30T16:06:10.756Z",
+          "metaphor": "",
+          "meaning": "川沿いの町では、小さな店の看板の前で店主と短く言葉を交わして店を出た場面が心に残り、話す長さも店を出る頃合いも手の内にある感じを好んでいるのかも",
+          "change": "",
+          "trips": [
+            "川沿いの町"
+          ],
+          "question": "店で話すと店を後にするに共通しているのは何だろう？",
+          "carried": "keep",
+          "reaction": "partly",
+          "format": "question",
+          "sides": [
+            "店で話す",
+            "店を後にする"
+          ],
+          "initialLeaning": "both",
+          "evidence": [
+            {
+              "eventId": "b1f165db-fab6-4ab7-a0d5-5b024a335275",
+              "title": "川沿いの町",
+              "scene": "看板のある小さな店での、店主との短い会話と退店"
+            },
+            {
+              "eventId": "b1f165db-fab6-4ab7-a0d5-5b024a335275",
+              "title": "川沿いの町",
+              "scene": "出来事以降に続く道のりを、自分の歩みと感じたこと"
+            }
+          ],
+          "ownWords": "",
+          "reason": "meaning"
+        },
+        "insightFailed": true,
+        "insights": [],
+        "connections": [],
+        "comparisons": [
+          {
+            "key": "answer:ab28fea1-bc6c-4a39-af1a-880428b1c4e2",
+            "question": "店で話すと店を後にするに共通しているのは何だろう？",
+            "before": {
+              "title": "持っていくとき",
+              "answer": "どっちも"
+            },
+            "after": {
+              "title": "小さな港町",
+              "answer": "どっちも"
+            },
+            "state": "same",
+            "reaction": null
+          }
+        ],
+        "baseline": null,
+        "thread": [
+          {
+            "id": "b1f165db-fab6-4ab7-a0d5-5b024a335275",
+            "title": "川沿いの町",
+            "date": "2026-07-10",
+            "heavy": false,
+            "label": null,
+            "valued": "ひとりの時間",
+            "change": null
+          },
+          {
+            "id": "4670404e-02a2-4ba1-961d-da77717681ca",
+            "title": "小さな港町",
+            "date": "2026-08-10",
+            "heavy": false,
+            "label": null,
+            "valued": "人",
+            "change": null
+          },
+          {
+            "id": "dfd46199-78c6-4076-a91d-339119265bee",
+            "title": "北の市場",
+            "date": "2026-09-10",
+            "heavy": false,
+            "label": "夕方の寄り道報告会",
+            "valued": "ひとりの時間",
+            "change": null
+          }
+        ]
+      }
+    }
+  ]
+}

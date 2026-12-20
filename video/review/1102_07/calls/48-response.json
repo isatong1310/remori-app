@@ -1,0 +1,39 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgeLk4Drz7U1U2mrSbTH3",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS7gYKEAgTGAI4AUIIdGhpbmtpbmcSDHwrNQNRN5CBmlSh1xoMtfZg24Qd2zBfmntvIjC8zB23poE8Y6dFcNBf4XxGcwhMvbUuMCrdod4whMwNpVjbGcGvWxZVqtpHI4S3TwoqiwZU9KEUOcSEvpvnyfKM57ny51TWgNfyrNon5Y5sbvJyzePwhIh79l7XDkiIyo4mjaAW00kN3fum72AMHpPfQY++GpU4r1Uy/jLlsJ881nYxwz06q9V6fhxO8FiR0uInEK+Iq58SfSAyG8Iq+YVecOBA5a1yLbbnWRRRzEnlHnUO5+1ag7kS/qEnN1aH4CmmeJtSqPMC9OF6pVbz+U9aBg7N7lzDoClaR4vCCAtOrk4mbsLZP6HYVARJsjvA1zBRuuUXRFnJTQWJXruKH3b4YsQGWtYm1hPiC9dNRw7tPNe0hIxSCd6RPb9lkUcyTiEuiQ5jziEtC8xkclFfQX4WWhiEG9KSWF+UFhO6bqB+drja5vIgTu2AzR2Gax9/wZ9Q8PuFmtXtFPlExLKzay1/+4LsWu1iKN9JbRGYreQ3Ys7Wn0DooFHIVvNvFwwhkJ/yOjmUvcfCCam+OLO3xvD3D30qkYQCoB/41HQsHSSifPqOnuyPADLBa79VGildDYbHydCAa77WDxtBNpNghBO4AM5cuxz1N9Z0jHi+pJjxRUDLPS6DFASDZ4F1YnmZKKrO9miM9RV/Xydj0Q5CkVI8UMz22TzlMwQEmO17rAUF4jueLL0CJIkDxoyrX7ydbPWM6Zz/sLKRfV0aZneQIgYrT+JtetO4tGvI91yAcmePr5c3yxEuphQ1n27Y+3pcTH05tSbQGZ+SPgKJuQ0RmIi4AKCuCCOrl1CLi/spQR6bXZTayici013rMFqVTUsbi2NLrZ+cqN3Jd8ggFvUleUY3g9p9AIDIKgIdzCeDR1dOBQGxe713YEM67cDEEjZxyVXLQd6VI5r07pnHrz239PBt/od4KnfDaXXIMympcG4R7jTjsq/moPEx4J6D55OHJbjsjA1MhEg8wRN5peoL++cEgCdZY8YBdY1CeGrO4XIBrrKmpuRIHPLHl3rNKDcZGGXNSfMMB6ctl++G7ISMI2WL76DhKA/5+izJCo7D0VrCNe8EldN6RwSgkIjfpWfXP8aq7SFtJSf6NskAhBTuFhgB"
+    },
+    {
+      "type": "text",
+      "text": "この写真を選んでくれたんだね。ここにも赤い円と青緑の帯が写ってる。これを撮る直前は、何をしてた？[[photo:3]][[question:photo]]"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14353,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 4229,
+      "ephemeral_1h_input_tokens": 10124
+    },
+    "output_tokens": 146,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 79
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

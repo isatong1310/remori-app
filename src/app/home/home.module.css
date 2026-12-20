@@ -1,0 +1,45 @@
+.app button {
+  touch-action: manipulation;
+  transition: transform var(--motion-press) var(--ease-soft), background var(--motion-press);
+}
+.app button:active:not(:disabled) { transform: scale(.97); }
+.app :focus-visible { outline: 2px solid var(--color-action-red-deep); outline-offset: 4px; }
+.app :global(.h-profile) { animation: contentEnter var(--motion-page) var(--ease-soft); }
+@keyframes contentEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.jump {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-action-red-deep);
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
+.reflection {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.reflection h2 { margin: 0 0 16px; font-size: 22px; line-height: 1.5; scroll-margin-top: 24px; }
+.reflection h3 { margin: 0 0 12px; font-size: 17px; }
+.reflection h4 { margin: 4px 0 8px; font-size: 16px; }
+.reflection p { margin: 0 0 12px; }
+.reflection ul, .reflection ol { list-style: none; margin: 0; padding: 0; }
+.note { padding: 20px; margin-top: 16px; background: var(--color-surface-warm); border-radius: 18px; }
+.note li + li { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+.evidence, .reaction, .timeline time { color: var(--color-ink-muted); font-size: 14px; }
+.timeline { margin-top: 28px; }
+.timeline ol { margin-left: 4px; border-left: 1px solid var(--color-line); }
+.timeline li { position: relative; padding: 0 0 24px 20px; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-gold); }
+.reaction { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--color-surface-warm); }
+.lockedImage { width: min(260px, 100%); margin: 12px auto 20px; }
+.back { position: absolute; left: 12px; top: 12px; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+@media (prefers-reduced-motion: reduce) {
+  .app button { transition: none; }
+}

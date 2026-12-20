@@ -1,0 +1,45 @@
+# データの表（Supabase）の毎晩の写しを、AWS（東京）の remori-db-backups に置く（2026-10-31〜）。
+# 社長「データ表とログインはスパベースの無料のままで大丈夫」。無料プランには自動の写しがないので、ここで取る。30日分を残す（sst.config.ts）。
+# 写すのは旅・会話・本など（public）と、ログインのアカウント（auth）。写真・動画は AWS の media に版つきで置いている。
+# 鍵：SUPABASE_DB_URL（Supabase の Session pooler の接続文字列。社長が GitHub の Secrets に入れる）。AWS へは鍵なし（OIDC）。
+# 戻すときは pg_restore（docs/handoff.md に手順）。
+name: db-backup
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 毎日 3:00（日本時間）
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: データの表を写す（Postgres 17 の pg_dump）
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          test -n "$SUPABASE_DB_URL" || { echo "SUPABASE_DB_URL がない"; exit 1; }
+          mkdir -p out
+          docker run --rm -e SUPABASE_DB_URL -v "$PWD/out:/out" postgres:17 \
+            sh -c 'pg_dump "$SUPABASE_DB_URL" --format=custom --no-owner --no-privileges --schema=public --schema=auth --file=/out/remori.dump'
+          size=$(stat -c %s out/remori.dump)
+          echo "写しの大きさ: $size bytes"
+          test "$size" -gt 10000 || { echo "写しが小さすぎる"; exit 1; }
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::<AWS_ACCOUNT_ID>:role/remori-github-deploy
+          aws-region: ap-northeast-1
+      - name: AWS に置く
+        run: |
+          key="db/$(TZ=Asia/Tokyo date +%Y-%m-%d_%H%M).dump"
+          aws s3 cp out/remori.dump "s3://remori-db-backups-<AWS_ACCOUNT_ID>/$key" --sse AES256 --only-show-errors
+          echo "置いた: $key"

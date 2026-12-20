@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011CgdoFPRcDA5TnskCh2eEa",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"summary\":\"カラーバーの上に斜めの虹色の線が動き、黒い四角と灰色の棒が移動するテスト映像。人は写っていない。\",\"label\":\"テストパターン\",\"sure\":true,\"notice\":\"人物や顔は写っていないため、face と sharp_at は null。\",\"moments\":[{\"from\":0,\"to\":2,\"what\":\"虹色の線と灰色の棒、黒い四角が動く\",\"energy\":3,\"sure\":true},{\"from\":2,\"to\":4,\"what\":\"虹色の線が大きく斜めに動き、灰色の図形が変形する\",\"energy\":4,\"sure\":true},{\"from\":4,\"to\":6,\"what\":\"線が折れ曲がり、灰色の棒が縦横に移動する\",\"energy\":3,\"sure\":true}],\"best\":{\"from\":2.5,\"to\":3.5},\"face\":null,\"sharp_at\":null}"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4368,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 290,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

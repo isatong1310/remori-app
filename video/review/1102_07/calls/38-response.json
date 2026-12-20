@@ -1,0 +1,214 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdwEbSpDKQoKdTHTuV6d",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS0hkKEAgTGAI4AUIIdGhpbmtpbmcSDHcsf3r66QJ8aKpePhoMHxfMV7rTDGYzr1sbIjC7Jp7Bpd1mEsjOJDkBDdvY+OUnOgRGJZADnEL4nQgdw6oh2CbdXZzbl08d1CQL2mcq7xjuCwGf2Mcp6TzB561m7hBRhFwZwjdaAHGigkoWbp9ZjYUm1eOR4xcOrJTmL/M37fLvSltN0Nr8OQxqK0+7n1CX/ztWQQUgN0XPBc/ErkpV+WYD4ttjAWCzt1NmK4AZ+P5HcqjWQ6XQg69MJnFHZwVWF/yICYj6dcCmeRhVG6w/zyyjIx16Vmx9raSyoFblmxtJwloBg0CbPhTp99SzOxLO2nOoZIKEwh6OI+bksrMLGZC0iyBPk2mDGA+HIb4r4Bw6scFFRwlSpOhq2zOk5YOK5hbTvH/d/ghrir643auN1f6ztCR4AGz1hwEKYdNM4nNkzR179mmB3xG8TLlzCwnYgiKSpm8OGjnix7/0MkMwg/c6YXqzJ8HJtHl/0rRSNvM800xNkkrhFAh9C12Lf/gL+6yT3LtEFSBvn+pEsyQFZti+dLubEIGP4TCW9LYP30yukt9pawtSf2Jhpi01RM//ivF/TaPJ0yLr/djnBni7wcOXoL2IIcjLRHcs48/09o2JPstn+eEoPVOLhjF6vfofasXiq0vVRNQy+FkPa4ywi40dZAT48EwmfVvYTZl1dVW6mKq8f2JHY2vtuCJjVVOcE/LwoiR6nco4Z6fu3VqgH/O45jdl0eJ4wvenrlc3BEHr+iX+uwyvnALzsPNp/KkUFrawA25kikXqI/k0HoCJc9mOzmCbnoXVOQM1Osx13+1mdLJyv0UPS/WWI2oJxZK/KIAXedXyM5L8DsECrksgsgpekramBpSsJvc5RcBMujyzVIcLIytuBfqsqBrlQ4WMRXXp7FPaeS6kcuC5vaE/IG2/OpneW2/+Qv/F9jmpyRt2X4bXwSmWkRG0AZd5zbydjLwIjr+7ccQSZjXpMC6PhBS3MMKLpHOmYkyKJZs1TUwtwWHVO78bVV+NcVx/VSRJZjcQKfLyrX2lZJOcy4WGTyehhK2aFJYDpZp1H1xvT6+o4J3BRoLEjgGtzWJs4y+lIvlwJr4krzh4J4Ev0+3s1IzGKJjkLP3iXryVjxZuR9v4CAW+yl3zdZ2vVIJZQ5zBkybq2WWHf7w8GSXA5F0AYU6435MQ7x5dtRfN1/3v02lRr79rtnBwfOR7JoVzzCiyrrPjo56poPvBE+lrIqVSgzh9rQ5KaFZJLM/GOQoQZyOrf8z66HvFawHG2uQa++PailRVfn1KireMB3ln+SDKgfgPYvS1EUqk9m69U/noiLK+3sWxus3nwZ/H5rKFX6hObtFgVbgRtc96M3HUwSXcFxt/drK2q5y2Huo8a83dUf3B77Ohralr5gx1QH7YRHPFXif6jCybHOBsXeuUUjGy01il8L/agT2d5Z3sBI+63OP4JFbyjgxvEHLpFJYVNmOnP+V+MVY6eeBINPh2JRvmTn0Q1nmjqRJQBjYs/IqJHP928uC4zRX4zK3FU3hQhlAw01sRBA+vmP06gxRru9Mh1BTHgH5lUAzrIZZ4SSDp+3cSzUi9/qziIRUnVCuPe/6VgfHI8bzBxyo/ilbhQrSiPLEMVW8lV5OO+/udMOrQQ6+/SQQK9wNIYcAj97MK3jhrMthgtqdCOJFVJ8/P6Mp3x2eOgQwDPL3riOYpr2z3Xuv31WoHD0bOQpoz853sV1eZT2TiIpoThWQKzBUnbduRSSyY6gmHmrRjuZRXMYPTEaV+djV84fUG17HimG4uv9cYANAWYyJc65n7SVnRVT0Ksb8On7WgR8LFpiC8pl3GpS5s0opTboZXoP0SWWdJtQ5uxB9544JWLHAzNka8cs6KYt9m5ty4EG/rfHHg0yVQeCqT3yyH6PZ7FXqKNc/0LkiEHvkfObGk/jbgsaitsy6xX7Tg9e6lgpGjA4UeN5V5Kh07+Ymd1ND5vDShhWym4JNtAjuiJlJn0eVcIcTbfiAISGalpivJEAbBdQ6kUE7SvvnvWDtn3AQhvuFyoYIMTdZyWrntGXsmd8qxJzjqamlaw3jYRLiSOz+/VSTTe3SMojTWlgmkA2atM/bOwaibBx43Titbl8db40C4AW6SX0RlRqO08kODhxRsg8uLhDzyKOkdYqU8x0x40o1ODB1BWL7KHm/UFXSRU1Jc9ssKo6yvUjdEfGwq6yfigk+OH+H609jbt2G7jFjQWVW985OwLrgAXCLmzeGD2vefHxmMx0LoxXJsmfqoxfhEwIHVroQMOsCdkw11UPqXmUTQ4QjWTb0kL7s40bovDLK5ksMcx2EdTrQ6uufnGo99XHkkP5Rv9dE5iNchrwZRRnQdeCD2ioksZ6V3CYwjq53DGaROOsDwW3Grjhugy7mhMBijRV4f1DehHUedbOtOx3zlPNgYvyLeUEGNPJd3yO/0iKyHuKFyGbL6Af8V7/1ncLs+Lpc2Yi5Xl1C07f6DBaKQSGN8MsPziTb3JBn9TIgUPj2/DDPPd7C4CqPpnbxN5tp0BQjUxxWi/dP+g+u99qNM/YljIbLSBncIyVKI3nuCcnEPLnfXMxuOeWsDDdqR8bEaS+dt7zX5pfXkMg/iPdIm9HCgWO96fgZBplapspX0Tpe2jXDFhL689w8OwP91miOVJ7FlvfRuiLM9QyorYvbQL0Hmg5bwzHdPzH8T/twgyDkrv3oFv5V60W//ho1wJVpXDt4hjIzadw80CoaT4C05gbHCoea+In/rqfdBbrUiFEe2Jj1GJEterDyInog2zCxbT5EHHRHiuf8aMToNOswYzZevIwZTUILBHyTGnKWAUb+aRxTRJkW7yIFJ1Djx7yNSlCFAVuM8GfdxkeHGZ1n1VMBHz/fcyaswX4DZ1dTZb9wmg6hwwQ6h+A/OMAnFeBRmj+SDYZtkeLN3qJdFiRonoNyygdrNHlKznPrQQTtsp0VSZ0RUietNzEYA7euN/7igDj6WsZJGVdBy/21uCUbf66Zl//s1LDgEEMXMKA+yr3+LxGuvLra7M/UTdxmwb5HwqB2yyqr37vvJ0b4mWli5fP4OFKvthcVMsWz1i5nOlm+Z/LbkMwIsv5gdWosqXROdn5is9rNQA9lr6R0oLEPgn+KxWOwu/qFfzlu8A+yFQLSBKyccwiEQoDyej4/q25OL35BUj+DJaTS0V1SEMguxniIgKIOIhx4aAiCGu4jV/bWRHGyEl37Mp18vTDMu1t8z8Fm707L2pxYWfTg3YDBfvmW/aXIYOySn7BlkPb1hozgQp4UtCcDm9YejBpTPZ7sN9pvm+c6W/ok5GvibGUEJ2S2DSz9GuZTkAqdRzOD6iMRP1YtPH4gmYl5PLco0TEFcPo517NCLsQHIKtBtQYwC5wFyp3aIqj0y/JQMe35UyF7ptxqWeX0nGS/4yTndpxy/8aY6bNICFc9TqFl8ncFi4JtLxe+JNqd86kpWlaYak9VKRvbEdKPQDSLoHnnhHQHzUdzkPK3LD2GnhRna69MNzEoKNgPA/sXU8DorIx2lh8J0AY4ly5nb8gGHuNYGY9iArLKYmZYadzO0HFoSUx+0lP/+RJmDlDx9L6n0XWaCBx/mvfXaDpl4fSdl2fGEjYp+1op+AeVoetW5irvKF1onfmrxwFmM4szYCHj4wgevg3hHmXKM/7iWbpQDa4FsJschMsW2Y5419zbmaWOQXZKSI7Ir5GnoN/EQIksK5aItmgUGQVZ7jTuJhYqRf15JGYNWnTCOdv4d+UoiaJ3yFx+rxYGZouCPYP7gnovVGhRGv011MjOzqTCP18fNiwfOPTzf1wSoySR+1KgCD4bT6Oji/GMwXKVavO1XzJnBv3fdns0JjA5pg1EifQEcKDW6c+B2O2/wkFxKHTb1b/9u/OuFBnTn6ZECIWKLCGN1l0NugERoFK1Z7A7Bk9lwigaVbS/dZsnwq0EtKwytmyH6CIfAkJff3uFMvtmlCtlhc7PJebD7rv8JNu08qX6RLKwTTVSyUpVKRa3hgio3nPyWKkQh/Kl992dge0BUWvhwGuq0lMinD2tdXV7UFZkKOFnWkoT8qMeCJX9Tr9dT7pkexqV6knWjaYJm3rZjYHmLgrB7g9GBOwPOrdu1NEvVT1TVgD9hsM7IaelY+nXoI7JbcVt8MEb4PkzSaizin9DGxn4SavyYtiyoRb+ca9UDUM0OlieCPVWFa6NcZ0AnJpMDjbfHV5hkeXzVjhWaqDzz/9RFQanylvE1lcwA1/eWamxLxIwFO+KK1YMwLtMbno5gG+MLM4VimiWcDmT1p+kZMMExt5e/Q2Ru/jXGhjsl0tDtUhE3Sz68upyso0AT6xydbO2JP8VSChQYAQ=="
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01H1ePqxbP5nTxWkhRL2VFNJ",
+      "name": "finish_cooking",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "title": "図形の庭を歩いた日",
+        "editing": {
+          "shots": [
+            {
+              "mediaId": "p1",
+              "from": 0,
+              "to": 0,
+              "duration": 3.5,
+              "motion": "in",
+              "captionIds": [
+                "answer:10"
+              ]
+            },
+            {
+              "mediaId": "v1",
+              "from": 2,
+              "to": 4,
+              "duration": 2,
+              "motion": "hold",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p2",
+              "from": 0,
+              "to": 0,
+              "duration": 5,
+              "motion": "detail",
+              "captionIds": [
+                "answer:4"
+              ]
+            },
+            {
+              "mediaId": "v2",
+              "from": 1,
+              "to": 4,
+              "duration": 3,
+              "motion": "hold",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p3",
+              "from": 0,
+              "to": 0,
+              "duration": 1.8,
+              "motion": "left",
+              "captionIds": []
+            },
+            {
+              "mediaId": "v3",
+              "from": 0,
+              "to": 3,
+              "duration": 3,
+              "motion": "hold",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p4",
+              "from": 0,
+              "to": 0,
+              "duration": 1.6,
+              "motion": "right",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p5",
+              "from": 0,
+              "to": 0,
+              "duration": 1.6,
+              "motion": "out",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p6",
+              "from": 0,
+              "to": 0,
+              "duration": 3,
+              "motion": "in",
+              "captionIds": []
+            }
+          ],
+          "sound": {
+            "leadMediaId": "",
+            "leadSeconds": 0,
+            "bridgeSeconds": 0
+          }
+        },
+        "scenes": [
+          {
+            "media": 1,
+            "caption": "赤い丸。理由は分からない。",
+            "beat": "moment"
+          },
+          {
+            "media": 2,
+            "caption": "カラーバー",
+            "beat": "moment"
+          },
+          {
+            "media": 3,
+            "caption": "特にない。赤い丸が好き。",
+            "beat": "moment"
+          },
+          {
+            "media": 4,
+            "caption": "カラーバー",
+            "beat": "moment"
+          },
+          {
+            "media": 5,
+            "caption": "赤い円と緑の横帯",
+            "beat": "moment"
+          },
+          {
+            "media": 6,
+            "caption": "カラーバー",
+            "beat": "moment"
+          },
+          {
+            "media": 7,
+            "caption": "灰色の背景に赤い円と緑の横線",
+            "beat": "moment"
+          },
+          {
+            "media": 8,
+            "caption": "赤い円と緑の横帯",
+            "beat": "moment"
+          },
+          {
+            "media": 9,
+            "caption": "赤い円",
+            "beat": "moment"
+          }
+        ],
+        "peak_media": 3,
+        "quote": "赤い丸が好き。",
+        "keep_quote": "赤い丸。",
+        "trip_color": "",
+        "motifs": [],
+        "touches": [
+          {
+            "media": 3,
+            "material": "気持ち",
+            "words": "赤い丸が好き。",
+            "color": "",
+            "pace": "slow",
+            "light": "warm",
+            "word": "赤い丸が好き",
+            "word_style": "soft",
+            "remori_line": "",
+            "remori_mood": "cherish"
+          }
+        ],
+        "insight_label": "赤い丸",
+        "insight_sentence": "赤い丸は合ってる。つながってるかは分からない。",
+        "closing": "「赤い丸が好き。」って聞かせてくれてありがとう。理由は分からないままでいいし、つながってるかも分からないままにしておくね。この日の赤い丸を、このページに結んでおくね。"
+      }
+    }
+  ],
+  "container": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8024,
+    "cache_read_input_tokens": 9805,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 8024,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2337,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2337,
+        "cache_read_input_tokens": 9805,
+        "cache_creation_input_tokens": 8024,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 8024,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 1040
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

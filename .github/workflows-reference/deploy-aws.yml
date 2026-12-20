@@ -1,0 +1,108 @@
+# REMORIのサイトとAPIを AWS（東京）に置く（2026-10-18〜 本番）。mainに入ると remori.jp（production）を置き直す。
+# 置く先は本番だけ。試しの場所（staging）は本番と同じDBと鍵を使ってしまうので、置かない（10/18 Codexの見直し⑧）。
+# AWSには鍵を持たずに入る（GitHubのOIDC → 役割 remori-github-deploy）。手で動かすときも main からだけ（10/18 Codexの見直し⑪）。
+# 鍵（Supabase・Claude・Resend）は GitHub の Secrets。値はログに出さない。npm ci などほかの段には渡さない（SSTの段だけ）。
+# AWSの一時的な鍵も、npm ci が終わってから受け取る。
+name: deploy-aws
+
+on:
+  push:
+    branches: [main]
+    # サイトに関係しない変更（資料・アプリ・動画・3D・DB・道具）では置き直さない
+    paths-ignore:
+      - "docs/**"
+      - "mobile/**"
+      - "video/**"
+      - "hardware/**"
+      - "design/**"
+      - "scripts/**"
+      - "supabase/**"
+      - "site/**"
+      - "**/*.md"
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "置く前に、AWSの今の状態を読み直す（手で消したものがあるとき）"
+        type: boolean
+        default: false
+      remove_staging:
+        description: "試しの場所（staging）を消す（1回だけ使う）"
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-aws-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::<AWS_ACCOUNT_ID>:role/remori-github-deploy
+          aws-region: ap-northeast-1
+      - name: 試しの場所（staging）を消す
+        if: ${{ inputs.remove_staging }}
+        run: npx sst remove --stage staging
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      - name: AWSの今の状態を読み直す
+        if: ${{ inputs.refresh }}
+        run: npx sst refresh --stage production
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REMORI_READING_URL: ${{ secrets.REMORI_READING_URL }}
+          REMORI_READING_TOKEN: ${{ secrets.REMORI_READING_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          RESERVE_OPEN: ${{ secrets.RESERVE_OPEN }}
+          RESERVE_FIRST_PRICE: ${{ secrets.RESERVE_FIRST_PRICE }}
+          RESERVE_REGULAR_PRICE: ${{ secrets.RESERVE_REGULAR_PRICE }}
+          RESERVE_FIRST_SLOTS: ${{ secrets.RESERVE_FIRST_SLOTS }}
+          RESERVE_SHIP_BY: ${{ secrets.RESERVE_SHIP_BY }}
+          RESERVE_SHIP_PLAN: ${{ secrets.RESERVE_SHIP_PLAN }}
+          SELLER_NAME: ${{ secrets.SELLER_NAME }}
+          SELLER_ADDRESS: ${{ secrets.SELLER_ADDRESS }}
+          SELLER_PHONE: ${{ secrets.SELLER_PHONE }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+      - name: SSTで置く
+        if: ${{ !inputs.remove_staging }}
+        run: npx sst deploy --stage production
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REMORI_READING_URL: ${{ secrets.REMORI_READING_URL }}
+          REMORI_READING_TOKEN: ${{ secrets.REMORI_READING_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          RESERVE_OPEN: ${{ secrets.RESERVE_OPEN }}
+          RESERVE_FIRST_PRICE: ${{ secrets.RESERVE_FIRST_PRICE }}
+          RESERVE_REGULAR_PRICE: ${{ secrets.RESERVE_REGULAR_PRICE }}
+          RESERVE_FIRST_SLOTS: ${{ secrets.RESERVE_FIRST_SLOTS }}
+          RESERVE_SHIP_BY: ${{ secrets.RESERVE_SHIP_BY }}
+          RESERVE_SHIP_PLAN: ${{ secrets.RESERVE_SHIP_PLAN }}
+          SELLER_NAME: ${{ secrets.SELLER_NAME }}
+          SELLER_ADDRESS: ${{ secrets.SELLER_ADDRESS }}
+          SELLER_PHONE: ${{ secrets.SELLER_PHONE }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}

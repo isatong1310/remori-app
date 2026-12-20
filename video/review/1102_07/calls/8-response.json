@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "id": "msg_011CgdoFdDKcTEj9FYLQKrLs",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"what\":\"灰色の背景に赤い円と緑の横線\",\"label\":null,\"sure\":true,\"subject\":{\"x\":0.78,\"y\":0.23,\"w\":0.42,\"h\":0.2},\"detail\":{\"x\":0.5,\"y\":0.8,\"what\":\"緑の横線\"},\"energy\":2,\"people\":0,\"colors\":[\"#d0d7de\",\"#d13b36\",\"#72a895\"]}"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 654,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 134,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}

@@ -1,0 +1,212 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdwLuyDHqyBdmEtUuLJn",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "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"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01AETj632965dpTnwba1ucUo",
+      "name": "finish_cooking",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "title": "図形の庭を歩いた日",
+        "editing": {
+          "shots": [
+            {
+              "mediaId": "p1",
+              "from": 0,
+              "to": 0,
+              "duration": 2.5,
+              "motion": "in",
+              "captionIds": []
+            },
+            {
+              "mediaId": "v1",
+              "from": 2,
+              "to": 4,
+              "duration": 2,
+              "motion": "hold",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p2",
+              "from": 0,
+              "to": 0,
+              "duration": 2,
+              "motion": "left",
+              "captionIds": []
+            },
+            {
+              "mediaId": "v2",
+              "from": 1,
+              "to": 4,
+              "duration": 3,
+              "motion": "hold",
+              "captionIds": []
+            },
+            {
+              "mediaId": "v3",
+              "from": 0,
+              "to": 3,
+              "duration": 3,
+              "motion": "hold",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p4",
+              "from": 0,
+              "to": 0,
+              "duration": 1.8,
+              "motion": "right",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p5",
+              "from": 0,
+              "to": 0,
+              "duration": 1.8,
+              "motion": "out",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p6",
+              "from": 0,
+              "to": 0,
+              "duration": 2,
+              "motion": "left",
+              "captionIds": []
+            },
+            {
+              "mediaId": "p3",
+              "from": 0,
+              "to": 0,
+              "duration": 5.5,
+              "motion": "detail",
+              "captionIds": [
+                "answer:10"
+              ]
+            }
+          ],
+          "sound": {
+            "leadMediaId": "",
+            "leadSeconds": 0,
+            "bridgeSeconds": 0
+          }
+        },
+        "scenes": [
+          {
+            "media": 1,
+            "caption": "赤い円",
+            "beat": "moment"
+          },
+          {
+            "media": 2,
+            "caption": "カラーバー",
+            "beat": "moment"
+          },
+          {
+            "media": 3,
+            "caption": "赤い円",
+            "beat": "moment"
+          },
+          {
+            "media": 4,
+            "caption": "カラーバーと線",
+            "beat": "moment"
+          },
+          {
+            "media": 5,
+            "caption": "また探してみたい",
+            "beat": "moment"
+          },
+          {
+            "media": 6,
+            "caption": "カラーバー",
+            "beat": "moment"
+          },
+          {
+            "media": 7,
+            "caption": "赤い円",
+            "beat": "moment"
+          },
+          {
+            "media": 8,
+            "caption": "赤い円",
+            "beat": "moment"
+          },
+          {
+            "media": 9,
+            "caption": "赤い円",
+            "beat": "moment"
+          }
+        ],
+        "peak_media": 5,
+        "quote": "残したいってほどじゃなくて、見つけたのが面白かっただけ",
+        "keep_quote": "",
+        "trip_color": "midori",
+        "motifs": [],
+        "touches": [
+          {
+            "media": 5,
+            "material": "気持ち",
+            "words": "見つけたのが面白かっただけ",
+            "color": "",
+            "pace": "",
+            "light": "sparkle",
+            "word": "面白かった",
+            "word_style": "soft",
+            "remori_line": "",
+            "remori_mood": "nod"
+          }
+        ],
+        "insight_label": "",
+        "insight_sentence": "",
+        "closing": "鬼じゃなくてみどりの帯、見つけたのが面白かったって話、聞かせてくれてありがとう。写真5を真ん中に、このページに結んでおくね。"
+      }
+    }
+  ],
+  "container": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8447,
+    "cache_read_input_tokens": 9798,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 8447,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2346,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2346,
+        "cache_read_input_tokens": 9798,
+        "cache_creation_input_tokens": 8447,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 8447,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 1120
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

@@ -1,0 +1,13 @@
+memory-thread.wav（REMORI 自作 BGM）
+
+音高・和音・旋律を video/make-thread-music.mjs に記述し、正弦波から直接合成した音源。
+外部の録音・サンプル・楽譜・既存曲・音楽生成サービスは使っていない。
+生成物に第三者の音源ライセンスは付随しない。
+
+この音源と生成コードについて、寄稿者が有する権利を CC0 1.0 Universal の条件で提供する。
+商用利用、編集、動画への同期、再配布を許可し、クレジットを要しない。
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+再生成: node video/make-thread-music.mjs
+測定値・生成物 SHA-256: memory-thread.json
+旧音源 memory-walk.wav は保存済み動画の再現用に残す。

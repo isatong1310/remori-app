@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011Cgdsj3aWW6Q5JApV7LQdr",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSqQYKEAgTGAI4AUIIdGhpbmtpbmcSDGYtVksPYaCsdGBfvxoMSntjLsmbbpVYgi5AIjAII+BzOnb+XEDKtWMgDZEDqFe7n6PYT+D2b/s1o+rN3JJ+iX4TKIcHgTLM55UZSiYqxgXoU1gvRVi4SnIRSQMtPG9xydaLNWE5X1RQuW0GKtXnsAK5Q7q9jjHreA3lhUsF6Asn/QKAkwcTgXNB61+YFaRDPEFkiZpyjyHkzwe72bF61bGxNMS9r7BmjkfKN+9LoE43g43pQNYWH6UdwizcsYZ/6ayPLcik4LFyihVNXO47KwN//UIOZdAZgB/4WB1rs4Vqqb2QQplKpUQMr586dznzYjUojWENliXHZ5/4m+5GD44XxaZCMhmEzCp+ZEDLzSnJRpx8Ca9LtjPoAAMjZJOQwa8mvQv4GfRjxO5V7wI0XAugFfGB5E32fS0ydISiCVugFwREoaH09FICFeUxgphYTz3KfluZbroLpGLMG50Qjx0vdDpyzo+V2F7MIv7emjTaAPIjCQE8sSGiV+AaCQTXju0bo6sYLZ2EJBrlCIXqSibQZAlishe02QvgjuTuPz2ZpfC6NXo/ebDrpkCK+8qrCBrFWHT0REVCrvhqIJl81kGchPPvxEsXJqAIteOJuGs4NWBLaQXpi4YPHVqYAgqe7181E4vBx/J5v6B0a8krfLbLzg8gsnk8YMMg1xWlhNr15mUtrK5n1RE2gSAVUnxTgvP1U4vFVDU6/QIe4x9IF5MsdbWKgsNc1+baKmpMeLFOwlLkjCXHBP71HuARiEhRLd0MMxmTKQLd60GeKG+mxJ6W03UUcCL6e9ylXbzJ49t8m5E+XV8rZJf1GXTbJ/FzTnZD9nNcmcMs5tREh7XwEe4vXNaNYZBk7oN6YkSKFvDlA77YGUFSDnx71Bog6fsui2fUtY9seOiL4dsBpvDBQ+hW05PKYPx50nQl/idhgmtZt0MlDPPeqELydxVQpzcSk3ee7Ob9fJxbGHArKDqqK3tpAllGlUB7+sWDrh2L3sYOTeBt8LH0oDDQbeufzGMkFynl24I6ZzqU/RJsn1JqR2YFYOoEtRgB"
+    },
+    {
+      "type": "text",
+      "text": "最初は気づかなかった赤い丸を、自分で見つけたんだね。緑の帯のほうは、友だちが教えてくれたんだ。"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3905,
+    "cache_read_input_tokens": 9325,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 3905,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 100,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 100,
+        "cache_read_input_tokens": 9325,
+        "cache_creation_input_tokens": 3905,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3905,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 47
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

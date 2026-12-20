@@ -1,0 +1,39 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgeLjhhr27vR2Tscr3W79",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS0QcKEAgTGAI4AUIIdGhpbmtpbmcSDGVOCDI2DhHf1DDKbRoM240J/gpyqiCLoo1YIjC51nIM/R60pGm/Szsl8T1nYXuRA+8ZIxLFPTfnNUkfsmzQctOWvrjtJPVzkDZHr8Mq7gZMnc4pLnf/5gczJe0gETA4VucxdveMeWpl9uFPJQjAqqQ7v7ilTzYbHo4lbApFK9QR9LJWtZCNJLbj1YSShQZtkxpvZXjFBHrv5GU8WaTkRBze6InhVmOewwePa3OoBiesUvdqPkWGuQ04W6o0UFpBFCYbvG9neL0HOZjKMBwRe3aVEcdY9w30bbcbYFe3B15yVJpaGLaZBzwWu/C4yhHX9ZnAsISqRhZ50du/DN4aM1iDGuo/c6+4NA65M6+r7LYDwYYhUxwCbudTP15wpmUdCJsTG4w+gsedeh1RSxKM6ZnRp0AxzHe06dKhydJyujjk7gmmhXrFpto77P418Bw951D9X7Nuxm2bZRw/xz7IdXpmO2NburOP3tL7REdzso6+zbuWBTtOYzd6Y2RUq/QtxzInDmcDHTLYLMwvI2ImgewRvpzvQTnYuo1quoOjvtAixTyrlwtL4tMkyj6A1/bMxb20czToJnEcT0dmOOcIyyHGHM9KOHdNhCoan9gkyRAPTEuxP1beG1Pr+Iud1hmti94bHV+8hbtEtVbQoWt0GZWqVnz5y8AfvefRI4QG1kudgzOC5KIr2+Ud54hdkAnuWq2bcJs7sy+O8fFC44py/GcO/d4mZ738mNx16mAAUeGTuKgNq9lw5z1YXaUWluUOQfc9PTGmkvUXDd886p0v7/6Q1JMiAYYWX/EB9XMjLm2BSCdmkWaSoDJ6tUT9umfmN9w0qxCbnX3QBFLd+9+TiBac+081B1p3BcZ/lMhl/8t9kDOLs44vCnePHJ7RUVo0ZO7QG2FoyUW9uwyQdVPyWogWyKeV9ycibY3T8PQp9SgcG2UOqNPhlp8k6xd1UvJq+0r66wNrbdrHKLYow8HitzPmpoYLzpWs01+xF9vEwb1WagC/yfNay/kK0NCbdXVmjUciMWMx0SyMSfdb1KnSK6DjRJJ4dcpBPDcfBJW1CU6oaKx4fy+M17nrcoa1CSiHC/tanO/dPbq78Vm0EftJcZ+IKk4fK575KuIBgmii5DVENXzYhopn9JmUWl2aSh1kdtiPLFg6gTBuW8360A2xwXGyfAo/xldK314Xvp6Ig7uTUFAtjiab8WSVm8qkLBswL6MefLxS7KEo3NyfsPpBbcuClJPS7TBvNDbKGkDaApWavG6UaIoXJyxO4dF5ExgB"
+    },
+    {
+      "type": "text",
+      "text": "赤い円と、下の青緑の帯が見える写真だね。これを撮る少し前、何をしてた？[[photo:3]][[question:photo]]"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14012,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 4105,
+      "ephemeral_1h_input_tokens": 9907
+    },
+    "output_tokens": 164,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 110
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}

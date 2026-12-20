@@ -1,0 +1,53 @@
+{
+  "model": "claude-opus-5-5",
+  "id": "msg_011CgdwKdcvfWYGt5yJh8RDj",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSgQYKEAgTGAI4AUIIdGhpbmtpbmcSDC5JfVH1NCX7vV/l4hoMZ55koLY/h/xixoR7IjANWH9Ncs/iPG9gozyz6LX8CqOChPETE+Js06seXIZiNR6KAhi+hO4QtIV+as0+MJwqngX7ZAoEFdW8JpS7r7JRBN6NAsDe6P3krtdNmoGVWCmuKkhWdWbG/0XpRZFEz7TESs2v4OTsw2uRp+O6Ib/IurhBRn4vzto0yLFat8EbTjVXoIMEOn7lO7J1IkZa1JgT23lz+XNn3zbit3VMwgzexnByHFy1Uyw6+9aCsL9aiEBnTJjqocEMpe7I1TMUkHxNiHdz3JLdrP3o2njrXwZlh1FnUpN8GhEmhZBuFdTVnnDRTEoVBrDdkud2833rEBeK4lXgtM44wn/LM7Jo9vpv64oYUS9Kxl61ntoFdzuYbCmTksUb5Btw2Jt6AzFpDhgDhmKnAGF3ZLU5O8Pf7dpVmVw9doOFttmwpkEQVyy8PxL3Mci26j+K4JqZCY9Ad78oEJZcqW01WTQMVFgbr/+hiQcr9kBmJ39FQitPLmfwNdzbuub+3thVvR9gd5huSheXyUv4XRhWt/6VMBZQzIcyOz+K02c0e+KhXty9+2+hu/5xlz/7zT1u7avnS8xQnYAYrEUIQcLFp97wbWkeNbiAHYVCq+ECCmDsoB/ViJQ5VSMA9/xrFraVtKx/lBc18t20BrB2ve5Iok/DIDX2qsZoSNW3sBedVd8w18owKm5vOHGRAWlU5hAIvdDidLefsjev51RYfO1fs0l3CzeEtU8zz2KcpCozhO9ZN/kR7low82qRd2JI96cdYrUZl7uHO7+2qGpDVrW2vTlkuCPiM/JYP9cLLuvpvRxQKM2KlGSDWFnyyg8CjLM+ChULEPsW4m+mzebxfimdY9NbGdX7kn9G+qWxYOC2KcHyVU7n1mQumPyxcKcFNP0NEGjZHdnZnaJ+YQpPGxDoIaNFj5z3HgxusJYsaXPGHelpPe/VlEGOOUjnnwoAR/GMygV9bKQnVswLGAE="
+    },
+    {
+      "type": "text",
+      "text": "帯を見つけること、また探してみたいんだね。写真5のみどりの帯が、その一つなんだね。"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4895,
+    "cache_read_input_tokens": 9798,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 4895,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 53,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 53,
+        "cache_read_input_tokens": 9798,
+        "cache_creation_input_tokens": 4895,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4895,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message",
+        "model": null
+      }
+    ],
+    "output_tokens_details": {
+      "thinking_tokens": 13
+    }
+  },
+  "diagnostics": null,
+  "parsed_output": null
+}
